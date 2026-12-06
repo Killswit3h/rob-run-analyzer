@@ -5,6 +5,8 @@ namespace RobRunAnalyzer.Core.Discovery;
 
 public sealed record DiscoveryOptions
 {
+    /// <summary>Folder the analyzer itself runs from. Processes and install records under it are never evaluated.</summary>
+    public string? AnalyzerDirectory { get; init; }
     /// <summary>Names the game is known by. Compared with punctuation and spacing removed.</summary>
     public List<string> GameNameHints { get; init; } = ["Rob Run"];
     /// <summary>Set when the owner has pointed at the game process by hand.</summary>

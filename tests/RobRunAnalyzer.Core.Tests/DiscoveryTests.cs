@@ -146,6 +146,29 @@ public class ProcessRelationshipTests
 
 public class CandidateClassificationTests
 {
+    [Fact]
+    public void The_analyzer_never_lists_its_own_installation_as_related_to_the_game()
+    {
+        using var temp = new TempDir();
+        SyntheticScenario scenario = SyntheticScenario.Create(System.IO.Path.Combine(temp.Path, "machine"));
+        string analyzerDir = Directory.CreateDirectory(System.IO.Path.Combine(temp.Path, "RobRunAnalyzer")).FullName;
+        string analyzerExe = System.IO.Path.Combine(analyzerDir, "RobRunAnalyzer.exe");
+        File.WriteAllBytes(analyzerExe, SyntheticBinaries.NativePe());
+        var installed = scenario.Installed.Concat(
+        [
+            new InstalledApp { Source = "UninstallRegistry", DisplayName = "Rob Run Analyzer", InstallLocation = analyzerDir },
+            new InstalledApp { Source = "StartMenu", DisplayName = "Rob Run Analyzer", TargetPath = analyzerExe },
+        ]).ToList();
+
+        DiscoveryResult with = scenario.Engine(installed: Collected<List<InstalledApp>>.Ok(installed))
+            .Run(new DiscoveryOptions { AnalyzerDirectory = analyzerDir }, null, CancellationToken.None);
+        Assert.DoesNotContain(with.Candidates, c => c.DisplayName.Contains("Analyzer"));
+
+        DiscoveryResult without = scenario.Engine(installed: Collected<List<InstalledApp>>.Ok(installed))
+            .Run(new DiscoveryOptions(), null, CancellationToken.None);
+        Assert.Contains(without.Candidates, c => c.DisplayName.Contains("Analyzer")); // proves the exclusion is what removed it
+    }
+
     private static DiscoveryResult Run(SyntheticScenario s, List<ProcessRecord>? processes = null) =>
         s.Engine(processes: processes).Run(new DiscoveryOptions(), null, CancellationToken.None);
 

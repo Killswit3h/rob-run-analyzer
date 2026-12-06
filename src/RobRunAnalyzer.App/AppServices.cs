@@ -50,6 +50,7 @@ public sealed class AppServices : IDisposable
         GameNameHints = settings.GameNameHints.Where(h => !string.IsNullOrWhiteSpace(h)).ToList(),
         ReferenceScan = settings.ReferenceScan,
         OwnerConfirmedGamePath = ownerConfirmedGamePath,
+        AnalyzerDirectory = AppContext.BaseDirectory,
     };
 
     public static AnalysisOptions AnalysisOptions(AppSettings settings) => new()

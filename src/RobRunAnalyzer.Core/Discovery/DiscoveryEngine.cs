@@ -99,14 +99,20 @@ public sealed class DiscoveryEngine(
         Collected<List<InstalledApp>> installed = installedApps.Capture(ct);
         if (installed.Status != CollectionStatus.Success)
             limitations.Add(new Limitation("Installed applications", installed.Status, installed.Detail ?? "Installation metadata could not be read."));
-        List<InstalledApp> installedList = installed.Value ?? [];
+        // The analyzer never evaluates itself: its own name contains the game's name.
+        string? selfDir = options.AnalyzerDirectory;
+        bool IsAnalyzer(string? path) => selfDir is { Length: > 3 } && path is { Length: > 0 } &&
+            (TextUtil.IsUnder(path, selfDir) || TextUtil.Canonical(path).Equals(TextUtil.Canonical(selfDir), StringComparison.OrdinalIgnoreCase));
+        List<InstalledApp> installedList = (installed.Value ?? []).Where(a => !IsAnalyzer(a.InstallLocation) && !IsAnalyzer(a.TargetPath)).ToList();
+        var analyzerPids = enriched.Where(p => p.Pid == Environment.ProcessId || IsAnalyzer(p.ExecutablePath.Value)).Select(p => p.Pid).ToHashSet();
+        List<ProcessRecord> assessable = enriched.Where(p => !analyzerPids.Contains(p.Pid)).ToList();
 
         progress?.Report(new("Discovery", "Identifying the game process…", 0.56));
-        GameIdentification game = new GameIdentifier(probe).Identify(enriched, installedList, options);
+        GameIdentification game = new GameIdentifier(probe).Identify(assessable, installedList, options);
         log.Info("discovery", "Game identification finished", new { confirmed = game.Confirmed?.Process.Pid, assessed = game.Assessments.Count });
 
         progress?.Report(new("Discovery", "Evaluating relationships…", 0.6));
-        var candidates = BuildCandidates(enriched, installedList, game, options, progress, ct);
+        var candidates = BuildCandidates(assessable, installedList, game, options, progress, ct);
 
         return new DiscoveryResult
         {
