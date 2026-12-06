@@ -1,0 +1,120 @@
+name: Build, test and package
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: 1
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  APP_VERSION: 1.0.0
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build everything
+        run: dotnet build RobRunAnalyzer.slnx -c Release
+
+      - name: Core tests (synthetic fixtures)
+        run: dotnet test tests/RobRunAnalyzer.Core.Tests -c Release --no-build --logger "trx;LogFileName=core.trx" --results-directory out/test-results
+
+      - name: Sample report from synthetic data
+        run: dotnet run --project tools/SampleReport -c Release --no-build -- out/sample-report C:\SyntheticPC
+
+      - name: Download bundled tools (Ghidra, Temurin JDK, Detect It Easy)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./build/fetch-tools.ps1 -Destination tools/bundle
+
+      - name: Windows tests (real process discovery, signatures, run-time monitor, Ghidra, Detect It Easy)
+        env:
+          ROBRUN_REQUIRE_TOOLS: 1
+        run: |
+          $env:ROBRUN_TOOLS_DIR = (Resolve-Path tools/bundle).Path
+          dotnet test tests/RobRunAnalyzer.Windows.Tests -c Release --no-build --logger "trx;LogFileName=windows.trx" --logger "console;verbosity=normal" --results-directory out/test-results
+
+      - name: Publish the application
+        run: |
+          dotnet publish src/RobRunAnalyzer.App -c Release -r win-x64 --self-contained true -o publish/app
+          Copy-Item -Recurse tools/bundle publish/app/tools
+          Copy-Item README.md, LICENSES.md publish/app/
+          if (-not (Test-Path publish/app/RobRunAnalyzer.exe)) { throw 'RobRunAnalyzer.exe was not produced.' }
+
+      - name: Self-check of the published application (real discovery, no window)
+        env:
+          ROBRUN_REQUIRE_TOOLS: 1
+        run: |
+          $out = Join-Path (Get-Location) 'out\smoke-published'
+          $p = Start-Process -FilePath publish/app/RobRunAnalyzer.exe -ArgumentList '--smoke-test', "`"$out`"" -PassThru
+          if (-not $p.WaitForExit(600000)) { $p.Kill(); throw 'Self-check timed out.' }
+          if (Test-Path "$out\smoke-test-result.txt") { Get-Content "$out\smoke-test-result.txt" }
+          if (Test-Path "$env:TEMP\RobRunAnalyzer-smoke-error.txt") { Get-Content "$env:TEMP\RobRunAnalyzer-smoke-error.txt" }
+          if ($p.ExitCode -ne 0) { throw "Self-check failed with exit code $($p.ExitCode)." }
+
+      - name: Window check (opens the main window, visits every page, closes)
+        run: |
+          $p = Start-Process -FilePath publish/app/RobRunAnalyzer.exe -ArgumentList '--ui-smoke' -PassThru
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw 'The window did not close by itself.' }
+          if (Test-Path "$env:TEMP\RobRunAnalyzer-ui-smoke-error.txt") { Get-Content "$env:TEMP\RobRunAnalyzer-ui-smoke-error.txt" }
+          if ($p.ExitCode -ne 0) { throw "Window check failed with exit code $($p.ExitCode)." }
+          Write-Host 'Main window opened and all eight pages loaded.'
+
+      - name: Build the installer
+        run: |
+          $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          }
+          & $iscc "/DAppVersion=$env:APP_VERSION" /Q installer\RobRunAnalyzer.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Installer build failed.' }
+          $setup = Get-Item dist\RobRunAnalyzer-Setup.exe
+          Write-Host ("Installer: {0:N0} MB" -f ($setup.Length / 1MB))
+          (Get-FileHash -Algorithm SHA256 $setup).Hash.ToLowerInvariant() + "  RobRunAnalyzer-Setup.exe" | Set-Content dist\RobRunAnalyzer-Setup.exe.sha256
+
+      - name: Install silently and self-check the installed copy
+        env:
+          ROBRUN_REQUIRE_TOOLS: 1
+        run: |
+          $dir = 'C:\rra-installed'
+          $p = Start-Process -FilePath dist\RobRunAnalyzer-Setup.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER', "/DIR=$dir" -PassThru
+          if (-not $p.WaitForExit(1200000)) { $p.Kill(); throw 'Installer timed out.' }
+          if ($p.ExitCode -ne 0) { throw "Installer exit code $($p.ExitCode)." }
+          if (-not (Test-Path "$dir\RobRunAnalyzer.exe")) { throw 'RobRunAnalyzer.exe was not installed.' }
+          $out = Join-Path (Get-Location) 'out\smoke-installed'
+          $p = Start-Process -FilePath "$dir\RobRunAnalyzer.exe" -ArgumentList '--smoke-test', "`"$out`"" -PassThru
+          if (-not $p.WaitForExit(600000)) { $p.Kill(); throw 'Installed self-check timed out.' }
+          if (Test-Path "$out\smoke-test-result.txt") { Get-Content "$out\smoke-test-result.txt" }
+          if ($p.ExitCode -ne 0) { throw "Installed self-check failed with exit code $($p.ExitCode)." }
+
+      - name: Upload test results, sample report and self-check output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports-and-test-results
+          path: out/
+          retention-days: 14
+
+      - name: Publish the installer as a release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "v$env:APP_VERSION-build.${{ github.run_number }}"
+          Copy-Item tools/bundle/TOOLS-VERSIONS.txt dist/
+          gh release create $tag dist/RobRunAnalyzer-Setup.exe dist/RobRunAnalyzer-Setup.exe.sha256 dist/TOOLS-VERSIONS.txt --title "Rob Run Analyzer $env:APP_VERSION (build ${{ github.run_number }})" --notes "Built and tested by the build pipeline from commit ${{ github.sha }}. Download RobRunAnalyzer-Setup.exe and run it on Windows 11." --target ${{ github.sha }}

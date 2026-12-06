@@ -1,0 +1,65 @@
+{
+  "status": "Success",
+  "detail": "Events were played back from a synthetic test script, not observed on a real system.",
+  "mode": "Synthetic playback",
+  "startedUtc": "2026-12-06T03:53:49.213744Z",
+  "finishedUtc": "2026-12-06T03:53:49.214305Z",
+  "stoppedEarly": false,
+  "limitations": [],
+  "events": [
+    {
+      "timeUtc": "2026-12-06T03:53:49.214126Z",
+      "kind": "ModuleLoad",
+      "pid": 3000,
+      "processName": "OverlayHelper.exe",
+      "subject": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/render_core.dll",
+      "detail": "",
+      "source": "Synthetic"
+    },
+    {
+      "timeUtc": "2026-12-06T03:53:50.214126Z",
+      "kind": "FileModify",
+      "pid": 3000,
+      "processName": "OverlayHelper.exe",
+      "subject": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/settings.json",
+      "detail": "Write.",
+      "source": "Synthetic"
+    },
+    {
+      "timeUtc": "2026-12-06T03:53:51.214126Z",
+      "kind": "DnsQuery",
+      "pid": 3000,
+      "processName": "OverlayHelper.exe",
+      "subject": "updates.example.invalid",
+      "detail": "DNS name looked up (name only).",
+      "source": "Synthetic"
+    },
+    {
+      "timeUtc": "2026-12-06T03:53:51.414126Z",
+      "kind": "NetworkConnection",
+      "pid": 3000,
+      "processName": "OverlayHelper.exe",
+      "subject": "192.0.2.10:443",
+      "detail": "TCP outbound connection. Metadata only; no content captured.",
+      "source": "Synthetic"
+    },
+    {
+      "timeUtc": "2026-12-06T03:53:52.214126Z",
+      "kind": "RegistryChange",
+      "pid": 3000,
+      "processName": "OverlayHelper.exe",
+      "subject": "HKCU\\Software\\OverlayHelper\\LastRun",
+      "detail": "Value set.",
+      "source": "Synthetic"
+    },
+    {
+      "timeUtc": "2026-12-06T03:53:54.214126Z",
+      "kind": "ProcessExit",
+      "pid": 2100,
+      "processName": "UnityCrashHandler64.exe",
+      "subject": "UnityCrashHandler64.exe",
+      "detail": "Exit code 0.",
+      "source": "Synthetic"
+    }
+  ]
+}

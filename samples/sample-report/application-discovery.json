@@ -1,0 +1,1121 @@
+{
+  "game": {
+    "confirmed": {
+      "process": {
+        "pid": 2000,
+        "parentPid": 1000,
+        "name": "rr_client.exe",
+        "executablePath": {
+          "value": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe",
+          "status": "Success",
+          "detail": null
+        },
+        "commandLine": {
+          "value": "\"/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe\" -screen-fullscreen 0",
+          "status": "Success",
+          "detail": null
+        },
+        "startTimeUtc": "2026-01-15T18:00:00Z",
+        "architecture": "x64",
+        "sessionId": 0,
+        "file": {
+          "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe",
+          "size": 2048,
+          "lastWriteUtc": "2026-12-06T03:53:48.5846542Z",
+          "sha256": {
+            "value": "6f530bdd92b4723b6f7845adcbe9978e3bff8fa86202d11966d0356b201db901",
+            "status": "Success",
+            "detail": null
+          },
+          "signature": {
+            "state": "NotChecked",
+            "publisher": null,
+            "subject": null,
+            "issuer": null,
+            "thumbprint": null,
+            "detail": "Signature verification is not available on this platform."
+          },
+          "fileVersion": null,
+          "productVersion": null,
+          "productName": null,
+          "companyName": null,
+          "fileDescription": null,
+          "originalFilename": null,
+          "architecture": "x64",
+          "status": "Success",
+          "statusDetail": null
+        },
+        "modules": {
+          "value": [
+            {
+              "name": "rr_client.exe",
+              "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe"
+            },
+            {
+              "name": "UnityPlayer.dll",
+              "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityPlayer.dll"
+            },
+            {
+              "name": "GameAssembly.dll",
+              "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/GameAssembly.dll"
+            }
+          ],
+          "status": "Success",
+          "detail": null
+        },
+        "windows": [
+          {
+            "handle": 4256,
+            "pid": 2000,
+            "title": "Rob Run",
+            "className": "UnityWndClass",
+            "ownerHandle": 0,
+            "style": 349110272,
+            "exStyle": 256,
+            "rect": {
+              "left": 0,
+              "top": 0,
+              "right": 1920,
+              "bottom": 1080
+            },
+            "visible": true,
+            "topMost": false,
+            "layered": false,
+            "clickThrough": false,
+            "toolWindow": false,
+            "noActivate": false
+          }
+        ]
+      },
+      "indicators": [
+        {
+          "code": "MODULE_UNITYPLAYER",
+          "group": "Runtime",
+          "summary": "The process has UnityPlayer.dll loaded."
+        },
+        {
+          "code": "MODULE_GAMEASSEMBLY",
+          "group": "Runtime",
+          "summary": "The process has GameAssembly.dll loaded (Unity IL2CPP)."
+        },
+        {
+          "code": "WINDOW_UNITY_CLASS",
+          "group": "Runtime",
+          "summary": "The process owns a window of class UnityWndClass."
+        },
+        {
+          "code": "FILE_UNITYPLAYER",
+          "group": "Runtime",
+          "summary": "UnityPlayer.dll is in the executable's folder."
+        },
+        {
+          "code": "FILE_DATA_FOLDER",
+          "group": "Runtime",
+          "summary": "A Unity data folder (rr_client_Data) is beside the executable."
+        },
+        {
+          "code": "IDENTITY_APP_INFO",
+          "group": "Identity",
+          "summary": "Unity's app.info file names the game (\"Synthetic Studio / Rob Run\")."
+        },
+        {
+          "code": "IDENTITY_WINDOW_TITLE",
+          "group": "Identity",
+          "summary": "A visible window title names the game (\"Rob Run\")."
+        },
+        {
+          "code": "IDENTITY_INSTALL_METADATA",
+          "group": "Identity",
+          "summary": "Windows installation metadata (UninstallRegistry: \"Rob Run\") names the game and points at this executable."
+        }
+      ],
+      "runtimeIndicatorCount": 5,
+      "identitySourceCount": 3,
+      "confirmed": true,
+      "ownerConfirmed": false,
+      "explanation": "Confirmed automatically: 5 Unity runtime indicator(s) and the game's name from 3 independent sources.",
+      "unityBackend": "IL2CPP"
+    },
+    "assessments": [
+      {
+        "process": {
+          "pid": 2000,
+          "parentPid": 1000,
+          "name": "rr_client.exe",
+          "executablePath": {
+            "value": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe",
+            "status": "Success",
+            "detail": null
+          },
+          "commandLine": {
+            "value": "\"/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe\" -screen-fullscreen 0",
+            "status": "Success",
+            "detail": null
+          },
+          "startTimeUtc": "2026-01-15T18:00:00Z",
+          "architecture": "x64",
+          "sessionId": 0,
+          "file": {
+            "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe",
+            "size": 2048,
+            "lastWriteUtc": "2026-12-06T03:53:48.5846542Z",
+            "sha256": {
+              "value": "6f530bdd92b4723b6f7845adcbe9978e3bff8fa86202d11966d0356b201db901",
+              "status": "Success",
+              "detail": null
+            },
+            "signature": {
+              "state": "NotChecked",
+              "publisher": null,
+              "subject": null,
+              "issuer": null,
+              "thumbprint": null,
+              "detail": "Signature verification is not available on this platform."
+            },
+            "fileVersion": null,
+            "productVersion": null,
+            "productName": null,
+            "companyName": null,
+            "fileDescription": null,
+            "originalFilename": null,
+            "architecture": "x64",
+            "status": "Success",
+            "statusDetail": null
+          },
+          "modules": {
+            "value": [
+              {
+                "name": "rr_client.exe",
+                "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe"
+              },
+              {
+                "name": "UnityPlayer.dll",
+                "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityPlayer.dll"
+              },
+              {
+                "name": "GameAssembly.dll",
+                "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/GameAssembly.dll"
+              }
+            ],
+            "status": "Success",
+            "detail": null
+          },
+          "windows": [
+            {
+              "handle": 4256,
+              "pid": 2000,
+              "title": "Rob Run",
+              "className": "UnityWndClass",
+              "ownerHandle": 0,
+              "style": 349110272,
+              "exStyle": 256,
+              "rect": {
+                "left": 0,
+                "top": 0,
+                "right": 1920,
+                "bottom": 1080
+              },
+              "visible": true,
+              "topMost": false,
+              "layered": false,
+              "clickThrough": false,
+              "toolWindow": false,
+              "noActivate": false
+            }
+          ]
+        },
+        "indicators": [
+          {
+            "code": "MODULE_UNITYPLAYER",
+            "group": "Runtime",
+            "summary": "The process has UnityPlayer.dll loaded."
+          },
+          {
+            "code": "MODULE_GAMEASSEMBLY",
+            "group": "Runtime",
+            "summary": "The process has GameAssembly.dll loaded (Unity IL2CPP)."
+          },
+          {
+            "code": "WINDOW_UNITY_CLASS",
+            "group": "Runtime",
+            "summary": "The process owns a window of class UnityWndClass."
+          },
+          {
+            "code": "FILE_UNITYPLAYER",
+            "group": "Runtime",
+            "summary": "UnityPlayer.dll is in the executable's folder."
+          },
+          {
+            "code": "FILE_DATA_FOLDER",
+            "group": "Runtime",
+            "summary": "A Unity data folder (rr_client_Data) is beside the executable."
+          },
+          {
+            "code": "IDENTITY_APP_INFO",
+            "group": "Identity",
+            "summary": "Unity's app.info file names the game (\"Synthetic Studio / Rob Run\")."
+          },
+          {
+            "code": "IDENTITY_WINDOW_TITLE",
+            "group": "Identity",
+            "summary": "A visible window title names the game (\"Rob Run\")."
+          },
+          {
+            "code": "IDENTITY_INSTALL_METADATA",
+            "group": "Identity",
+            "summary": "Windows installation metadata (UninstallRegistry: \"Rob Run\") names the game and points at this executable."
+          }
+        ],
+        "runtimeIndicatorCount": 5,
+        "identitySourceCount": 3,
+        "confirmed": true,
+        "ownerConfirmed": false,
+        "explanation": "Confirmed automatically: 5 Unity runtime indicator(s) and the game's name from 3 independent sources.",
+        "unityBackend": "IL2CPP"
+      },
+      {
+        "process": {
+          "pid": 2100,
+          "parentPid": 2000,
+          "name": "UnityCrashHandler64.exe",
+          "executablePath": {
+            "value": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityCrashHandler64.exe",
+            "status": "Success",
+            "detail": null
+          },
+          "commandLine": {
+            "value": "\"/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityCrashHandler64.exe\" --attach 2000",
+            "status": "Success",
+            "detail": null
+          },
+          "startTimeUtc": "2026-01-15T18:00:02Z",
+          "architecture": "x64",
+          "sessionId": 0,
+          "file": {
+            "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityCrashHandler64.exe",
+            "size": 2048,
+            "lastWriteUtc": "2026-12-06T03:53:48.584916Z",
+            "sha256": {
+              "value": "1e7963dd6750a4f810e55eb916a2ab73b450b848ddc01a9fb6fb6d98cc35dd5e",
+              "status": "Success",
+              "detail": null
+            },
+            "signature": {
+              "state": "NotChecked",
+              "publisher": null,
+              "subject": null,
+              "issuer": null,
+              "thumbprint": null,
+              "detail": "Signature verification is not available on this platform."
+            },
+            "fileVersion": null,
+            "productVersion": null,
+            "productName": null,
+            "companyName": null,
+            "fileDescription": null,
+            "originalFilename": null,
+            "architecture": "x64",
+            "status": "Success",
+            "statusDetail": null
+          },
+          "modules": {
+            "value": null,
+            "status": "NoDataFound",
+            "detail": "No modules in the synthetic record."
+          },
+          "windows": []
+        },
+        "indicators": [
+          {
+            "code": "FILE_UNITYPLAYER",
+            "group": "Runtime",
+            "summary": "UnityPlayer.dll is in the executable's folder."
+          },
+          {
+            "code": "IDENTITY_INSTALL_METADATA",
+            "group": "Identity",
+            "summary": "Windows installation metadata (UninstallRegistry: \"Rob Run\") names the game and points at this executable."
+          }
+        ],
+        "runtimeIndicatorCount": 1,
+        "identitySourceCount": 1,
+        "confirmed": false,
+        "ownerConfirmed": false,
+        "explanation": "Probable, not confirmed: Unity runtime indicators are present but the game's name comes from one source only. Owner confirmation is needed.",
+        "unityBackend": "IL2CPP"
+      }
+    ],
+    "explanation": "One process met the confirmation bar. Confirmed automatically: 5 Unity runtime indicator(s) and the game's name from 3 independent sources."
+  },
+  "candidates": [
+    {
+      "id": "exe:f81e65b13322c7a6",
+      "displayName": "rr_client.exe",
+      "kind": "Process",
+      "executablePath": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe",
+      "pid": 2000,
+      "process": {
+        "pid": 2000,
+        "parentPid": 1000,
+        "name": "rr_client.exe",
+        "executablePath": {
+          "value": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe",
+          "status": "Success",
+          "detail": null
+        },
+        "commandLine": {
+          "value": "\"/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe\" -screen-fullscreen 0",
+          "status": "Success",
+          "detail": null
+        },
+        "startTimeUtc": "2026-01-15T18:00:00Z",
+        "architecture": "x64",
+        "sessionId": 0,
+        "file": {
+          "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe",
+          "size": 2048,
+          "lastWriteUtc": "2026-12-06T03:53:48.5846542Z",
+          "sha256": {
+            "value": "6f530bdd92b4723b6f7845adcbe9978e3bff8fa86202d11966d0356b201db901",
+            "status": "Success",
+            "detail": null
+          },
+          "signature": {
+            "state": "NotChecked",
+            "publisher": null,
+            "subject": null,
+            "issuer": null,
+            "thumbprint": null,
+            "detail": "Signature verification is not available on this platform."
+          },
+          "fileVersion": null,
+          "productVersion": null,
+          "productName": null,
+          "companyName": null,
+          "fileDescription": null,
+          "originalFilename": null,
+          "architecture": "x64",
+          "status": "Success",
+          "statusDetail": null
+        },
+        "modules": {
+          "value": [
+            {
+              "name": "rr_client.exe",
+              "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe"
+            },
+            {
+              "name": "UnityPlayer.dll",
+              "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityPlayer.dll"
+            },
+            {
+              "name": "GameAssembly.dll",
+              "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/GameAssembly.dll"
+            }
+          ],
+          "status": "Success",
+          "detail": null
+        },
+        "windows": [
+          {
+            "handle": 4256,
+            "pid": 2000,
+            "title": "Rob Run",
+            "className": "UnityWndClass",
+            "ownerHandle": 0,
+            "style": 349110272,
+            "exStyle": 256,
+            "rect": {
+              "left": 0,
+              "top": 0,
+              "right": 1920,
+              "bottom": 1080
+            },
+            "visible": true,
+            "topMost": false,
+            "layered": false,
+            "clickThrough": false,
+            "toolWindow": false,
+            "noActivate": false
+          }
+        ]
+      },
+      "installed": null,
+      "classification": "ConfirmedGame",
+      "confidence": "High",
+      "explanation": "Confirmed automatically: 5 Unity runtime indicator(s) and the game's name from 3 independent sources.",
+      "evidence": [
+        {
+          "code": "MODULE_UNITYPLAYER",
+          "group": "Runtime:MODULE_UNITYPLAYER",
+          "strength": "Strong",
+          "summary": "The process has UnityPlayer.dll loaded.",
+          "observations": {}
+        },
+        {
+          "code": "MODULE_GAMEASSEMBLY",
+          "group": "Runtime:MODULE_GAMEASSEMBLY",
+          "strength": "Strong",
+          "summary": "The process has GameAssembly.dll loaded (Unity IL2CPP).",
+          "observations": {}
+        },
+        {
+          "code": "WINDOW_UNITY_CLASS",
+          "group": "Runtime:WINDOW_UNITY_CLASS",
+          "strength": "Strong",
+          "summary": "The process owns a window of class UnityWndClass.",
+          "observations": {}
+        },
+        {
+          "code": "FILE_UNITYPLAYER",
+          "group": "Runtime:FILE_UNITYPLAYER",
+          "strength": "Strong",
+          "summary": "UnityPlayer.dll is in the executable's folder.",
+          "observations": {}
+        },
+        {
+          "code": "FILE_DATA_FOLDER",
+          "group": "Runtime:FILE_DATA_FOLDER",
+          "strength": "Strong",
+          "summary": "A Unity data folder (rr_client_Data) is beside the executable.",
+          "observations": {}
+        },
+        {
+          "code": "IDENTITY_APP_INFO",
+          "group": "Identity:IDENTITY_APP_INFO",
+          "strength": "Strong",
+          "summary": "Unity's app.info file names the game (\"Synthetic Studio / Rob Run\").",
+          "observations": {}
+        },
+        {
+          "code": "IDENTITY_WINDOW_TITLE",
+          "group": "Identity:IDENTITY_WINDOW_TITLE",
+          "strength": "Strong",
+          "summary": "A visible window title names the game (\"Rob Run\").",
+          "observations": {}
+        },
+        {
+          "code": "IDENTITY_INSTALL_METADATA",
+          "group": "Identity:IDENTITY_INSTALL_METADATA",
+          "strength": "Strong",
+          "summary": "Windows installation metadata (UninstallRegistry: \"Rob Run\") names the game and points at this executable.",
+          "observations": {}
+        }
+      ],
+      "checksPerformed": [],
+      "limitations": [],
+      "decision": "Unclassified"
+    },
+    {
+      "id": "exe:3cc739a2ea06ed22",
+      "displayName": "OverlayHelper.exe",
+      "kind": "Process",
+      "executablePath": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe",
+      "pid": 3000,
+      "process": {
+        "pid": 3000,
+        "parentPid": 1000,
+        "name": "OverlayHelper.exe",
+        "executablePath": {
+          "value": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe",
+          "status": "Success",
+          "detail": null
+        },
+        "commandLine": {
+          "value": "\"/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe\" --target rr_client.exe",
+          "status": "Success",
+          "detail": null
+        },
+        "startTimeUtc": "2026-01-15T18:00:20Z",
+        "architecture": "x64",
+        "sessionId": 0,
+        "file": {
+          "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe",
+          "size": 3584,
+          "lastWriteUtc": "2026-12-06T03:53:49.0418557Z",
+          "sha256": {
+            "value": "82e7527af168e457bcc0685e6759dafb05db45ea7609fd3a50a77f66e6df3521",
+            "status": "Success",
+            "detail": null
+          },
+          "signature": {
+            "state": "NotChecked",
+            "publisher": null,
+            "subject": null,
+            "issuer": null,
+            "thumbprint": null,
+            "detail": "Signature verification is not available on this platform."
+          },
+          "fileVersion": null,
+          "productVersion": null,
+          "productName": null,
+          "companyName": null,
+          "fileDescription": null,
+          "originalFilename": "OverlayHelper.exe",
+          "architecture": "x86",
+          "status": "Success",
+          "statusDetail": null
+        },
+        "modules": {
+          "value": [
+            {
+              "name": "OverlayHelper.exe",
+              "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe"
+            },
+            {
+              "name": "render_core.dll",
+              "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/render_core.dll"
+            }
+          ],
+          "status": "Success",
+          "detail": null
+        },
+        "windows": [
+          {
+            "handle": 8368,
+            "pid": 3000,
+            "title": "",
+            "className": "OverlayHelperWnd",
+            "ownerHandle": 0,
+            "style": 2483027968,
+            "exStyle": 134742184,
+            "rect": {
+              "left": 0,
+              "top": 0,
+              "right": 1920,
+              "bottom": 1080
+            },
+            "visible": true,
+            "topMost": true,
+            "layered": true,
+            "clickThrough": true,
+            "toolWindow": true,
+            "noActivate": false
+          }
+        ]
+      },
+      "installed": null,
+      "classification": "PotentiallyRelated",
+      "confidence": "High",
+      "explanation": "High confidence: 2 independent indicators of moderate or strong strength support a relationship to the game, including 1 strong. [Strong] The process's command-line arguments contain the game's executable file name. [Moderate] The executable file contains the game's own name(s) as text: \"rr_client.exe\", \"Rob Run\". [Weak] The executable imports OpenProcess together with ReadProcessMemory. Many ordinary tools (debuggers, launchers, monitoring software) do the same. [Weak] The process owns a topmost, layered window covering at least half of the game window. Chat, capture and performance overlays look the same. [Weak] The process started 20 seconds after the game. Timing alone is circumstantial.",
+      "evidence": [
+        {
+          "code": "REF_COMMAND_LINE",
+          "group": "CommandLine",
+          "strength": "Strong",
+          "summary": "The process's command-line arguments contain the game's executable file name.",
+          "observations": {
+            "match": "the game's executable file name"
+          }
+        },
+        {
+          "code": "REF_GAME_NAME_IN_EXECUTABLE",
+          "group": "StaticReference",
+          "strength": "Moderate",
+          "summary": "The executable file contains the game's own name(s) as text: \"rr_client.exe\", \"Rob Run\".",
+          "observations": {
+            "strings": "rr_client.exe|Rob Run"
+          }
+        },
+        {
+          "code": "IMP_PROCESS_MEMORY_APIS",
+          "group": "Imports",
+          "strength": "Weak",
+          "summary": "The executable imports OpenProcess together with ReadProcessMemory. Many ordinary tools (debuggers, launchers, monitoring software) do the same.",
+          "observations": {}
+        },
+        {
+          "code": "WIN_OVERLAY_OVER_GAME",
+          "group": "Window",
+          "strength": "Weak",
+          "summary": "The process owns a topmost, layered window covering at least half of the game window. Chat, capture and performance overlays look the same.",
+          "observations": {
+            "class": "OverlayHelperWnd",
+            "title": "",
+            "clickThrough": "True",
+            "exStyle": "0x080800A8"
+          }
+        },
+        {
+          "code": "TIME_STARTED_NEAR_GAME",
+          "group": "Timing",
+          "strength": "Weak",
+          "summary": "The process started 20 seconds after the game. Timing alone is circumstantial.",
+          "observations": {
+            "deltaSeconds": "20"
+          }
+        }
+      ],
+      "checksPerformed": [
+        "Parent/child relationship with the game process",
+        "Command line referring to the game",
+        "Game file or product name inside the executable",
+        "Executable or loaded modules located in the game's folders",
+        "Overlay-style window covering the game window",
+        "Start time close to the game's start time",
+        "Imports of cross-process memory APIs",
+        "Installation metadata naming the game"
+      ],
+      "limitations": [],
+      "decision": "Approved"
+    },
+    {
+      "id": "exe:2180ea3f1e42addd",
+      "displayName": "UnityCrashHandler64.exe",
+      "kind": "Process",
+      "executablePath": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityCrashHandler64.exe",
+      "pid": 2100,
+      "process": {
+        "pid": 2100,
+        "parentPid": 2000,
+        "name": "UnityCrashHandler64.exe",
+        "executablePath": {
+          "value": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityCrashHandler64.exe",
+          "status": "Success",
+          "detail": null
+        },
+        "commandLine": {
+          "value": "\"/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityCrashHandler64.exe\" --attach 2000",
+          "status": "Success",
+          "detail": null
+        },
+        "startTimeUtc": "2026-01-15T18:00:02Z",
+        "architecture": "x64",
+        "sessionId": 0,
+        "file": {
+          "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityCrashHandler64.exe",
+          "size": 2048,
+          "lastWriteUtc": "2026-12-06T03:53:48.584916Z",
+          "sha256": {
+            "value": "1e7963dd6750a4f810e55eb916a2ab73b450b848ddc01a9fb6fb6d98cc35dd5e",
+            "status": "Success",
+            "detail": null
+          },
+          "signature": {
+            "state": "NotChecked",
+            "publisher": null,
+            "subject": null,
+            "issuer": null,
+            "thumbprint": null,
+            "detail": "Signature verification is not available on this platform."
+          },
+          "fileVersion": null,
+          "productVersion": null,
+          "productName": null,
+          "companyName": null,
+          "fileDescription": null,
+          "originalFilename": null,
+          "architecture": "x64",
+          "status": "Success",
+          "statusDetail": null
+        },
+        "modules": {
+          "value": null,
+          "status": "NoDataFound",
+          "detail": "No modules in the synthetic record."
+        },
+        "windows": []
+      },
+      "installed": null,
+      "classification": "PotentiallyRelated",
+      "confidence": "High",
+      "explanation": "High confidence: 2 independent indicators of moderate or strong strength support a relationship to the game, including 1 strong. [Strong] This process was started by the game process. [Moderate] The executable is inside the game's installation folder (it may be part of the game itself, such as a crash handler). [Weak] The process started 2 seconds after the game. Timing alone is circumstantial.",
+      "evidence": [
+        {
+          "code": "REL_STARTED_BY_GAME",
+          "group": "Relationship",
+          "strength": "Strong",
+          "summary": "This process was started by the game process.",
+          "observations": {
+            "parentPid": "2000",
+            "gamePid": "2000"
+          }
+        },
+        {
+          "code": "LOC_INSIDE_GAME_FOLDER",
+          "group": "Location",
+          "strength": "Moderate",
+          "summary": "The executable is inside the game's installation folder (it may be part of the game itself, such as a crash handler).",
+          "observations": {
+            "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityCrashHandler64.exe",
+            "gameFolder": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun"
+          }
+        },
+        {
+          "code": "TIME_STARTED_NEAR_GAME",
+          "group": "Timing",
+          "strength": "Weak",
+          "summary": "The process started 2 seconds after the game. Timing alone is circumstantial.",
+          "observations": {
+            "deltaSeconds": "2"
+          }
+        }
+      ],
+      "checksPerformed": [
+        "Parent/child relationship with the game process",
+        "Command line referring to the game",
+        "Game file or product name inside the executable",
+        "Executable or loaded modules located in the game's folders",
+        "Overlay-style window covering the game window",
+        "Start time close to the game's start time",
+        "Imports of cross-process memory APIs",
+        "Installation metadata naming the game"
+      ],
+      "limitations": [],
+      "decision": "Unclassified"
+    },
+    {
+      "id": "exe:de540e4e30efc2e5",
+      "displayName": "shell_host.exe",
+      "kind": "Process",
+      "executablePath": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/System/shell_host.exe",
+      "pid": 1000,
+      "process": {
+        "pid": 1000,
+        "parentPid": 4,
+        "name": "shell_host.exe",
+        "executablePath": {
+          "value": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/System/shell_host.exe",
+          "status": "Success",
+          "detail": null
+        },
+        "commandLine": {
+          "value": "\"/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/System/shell_host.exe\"",
+          "status": "Success",
+          "detail": null
+        },
+        "startTimeUtc": "2026-01-15T15:00:00Z",
+        "architecture": "x64",
+        "sessionId": 0,
+        "file": {
+          "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/System/shell_host.exe",
+          "size": 2048,
+          "lastWriteUtc": "2026-12-06T03:53:49.0429876Z",
+          "sha256": {
+            "value": "72fff4381f844aec92fe301ef7c8522aec2188f59446cd98e450923a51871f6b",
+            "status": "Success",
+            "detail": null
+          },
+          "signature": {
+            "state": "NotChecked",
+            "publisher": null,
+            "subject": null,
+            "issuer": null,
+            "thumbprint": null,
+            "detail": "Signature verification is not available on this platform."
+          },
+          "fileVersion": null,
+          "productVersion": null,
+          "productName": null,
+          "companyName": null,
+          "fileDescription": null,
+          "originalFilename": null,
+          "architecture": "x64",
+          "status": "Success",
+          "statusDetail": null
+        },
+        "modules": {
+          "value": null,
+          "status": "NoDataFound",
+          "detail": "No modules in the synthetic record."
+        },
+        "windows": []
+      },
+      "installed": null,
+      "classification": "PotentiallyRelated",
+      "confidence": "Low",
+      "explanation": "Low confidence: a single moderate indicator, not confirmed by anything else. [Moderate] This process started the game process (typical of a launcher or store client).",
+      "evidence": [
+        {
+          "code": "REL_STARTED_THE_GAME",
+          "group": "Relationship",
+          "strength": "Moderate",
+          "summary": "This process started the game process (typical of a launcher or store client).",
+          "observations": {
+            "gameParentPid": "1000"
+          }
+        }
+      ],
+      "checksPerformed": [
+        "Parent/child relationship with the game process",
+        "Command line referring to the game",
+        "Game file or product name inside the executable",
+        "Executable or loaded modules located in the game's folders",
+        "Overlay-style window covering the game window",
+        "Start time close to the game's start time",
+        "Imports of cross-process memory APIs",
+        "Installation metadata naming the game"
+      ],
+      "limitations": [],
+      "decision": "Unclassified"
+    },
+    {
+      "id": "pid:6000",
+      "displayName": "protected_service.exe",
+      "kind": "Process",
+      "executablePath": null,
+      "pid": 6000,
+      "process": {
+        "pid": 6000,
+        "parentPid": 4,
+        "name": "protected_service.exe",
+        "executablePath": {
+          "value": null,
+          "status": "AccessDenied",
+          "detail": "Windows denied access to this process (synthetic)."
+        },
+        "commandLine": {
+          "value": null,
+          "status": "AccessDenied",
+          "detail": "Not exposed (synthetic)."
+        },
+        "startTimeUtc": "2026-01-15T13:00:00Z",
+        "architecture": "x64",
+        "sessionId": 0,
+        "file": null,
+        "modules": {
+          "value": null,
+          "status": "AccessDenied",
+          "detail": "Not exposed (synthetic)."
+        },
+        "windows": []
+      },
+      "installed": null,
+      "classification": "Unknown",
+      "confidence": "Unknown",
+      "explanation": "No relationship indicators were observed, but some checks could not be run (see limitations), so the application is left as unknown rather than unrelated.",
+      "evidence": [],
+      "checksPerformed": [
+        "Parent/child relationship with the game process",
+        "Command line referring to the game",
+        "Game file or product name inside the executable",
+        "Executable or loaded modules located in the game's folders",
+        "Overlay-style window covering the game window",
+        "Start time close to the game's start time",
+        "Imports of cross-process memory APIs",
+        "Installation metadata naming the game"
+      ],
+      "limitations": [
+        {
+          "area": "Executable path",
+          "status": "AccessDenied",
+          "detail": "Windows denied access to this process (synthetic)."
+        },
+        {
+          "area": "Command line",
+          "status": "AccessDenied",
+          "detail": "Not exposed (synthetic)."
+        },
+        {
+          "area": "Loaded modules",
+          "status": "AccessDenied",
+          "detail": "Not exposed (synthetic)."
+        }
+      ],
+      "decision": "Unclassified"
+    },
+    {
+      "id": "exe:e6c384174ebd2a09",
+      "displayName": "CheatSheetNotes.exe",
+      "kind": "Process",
+      "executablePath": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/CheatSheetNotes/CheatSheetNotes.exe",
+      "pid": 5000,
+      "process": {
+        "pid": 5000,
+        "parentPid": 1000,
+        "name": "CheatSheetNotes.exe",
+        "executablePath": {
+          "value": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/CheatSheetNotes/CheatSheetNotes.exe",
+          "status": "Success",
+          "detail": null
+        },
+        "commandLine": {
+          "value": "\"/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/CheatSheetNotes/CheatSheetNotes.exe\"",
+          "status": "Success",
+          "detail": null
+        },
+        "startTimeUtc": "2026-01-15T17:00:00Z",
+        "architecture": "x64",
+        "sessionId": 0,
+        "file": {
+          "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/CheatSheetNotes/CheatSheetNotes.exe",
+          "size": 2048,
+          "lastWriteUtc": "2026-12-06T03:53:49.0429239Z",
+          "sha256": {
+            "value": "b3e58ddcdbe38b67d4eee68c822a982f4f7040c3c564421590d6456490f72c05",
+            "status": "Success",
+            "detail": null
+          },
+          "signature": {
+            "state": "NotChecked",
+            "publisher": null,
+            "subject": null,
+            "issuer": null,
+            "thumbprint": null,
+            "detail": "Signature verification is not available on this platform."
+          },
+          "fileVersion": null,
+          "productVersion": null,
+          "productName": null,
+          "companyName": null,
+          "fileDescription": null,
+          "originalFilename": null,
+          "architecture": "x64",
+          "status": "Success",
+          "statusDetail": null
+        },
+        "modules": {
+          "value": null,
+          "status": "NoDataFound",
+          "detail": "No modules in the synthetic record."
+        },
+        "windows": []
+      },
+      "installed": null,
+      "classification": "Unrelated",
+      "confidence": "Unknown",
+      "explanation": "No relationship indicators were observed. All discovery checks could be run for this application.",
+      "evidence": [],
+      "checksPerformed": [
+        "Parent/child relationship with the game process",
+        "Command line referring to the game",
+        "Game file or product name inside the executable",
+        "Executable or loaded modules located in the game's folders",
+        "Overlay-style window covering the game window",
+        "Start time close to the game's start time",
+        "Imports of cross-process memory APIs",
+        "Installation metadata naming the game"
+      ],
+      "limitations": [],
+      "decision": "Rejected"
+    },
+    {
+      "id": "exe:12244d4f2a394158",
+      "displayName": "NotePal.exe",
+      "kind": "Process",
+      "executablePath": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/NotePal/NotePal.exe",
+      "pid": 4000,
+      "process": {
+        "pid": 4000,
+        "parentPid": 1000,
+        "name": "NotePal.exe",
+        "executablePath": {
+          "value": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/NotePal/NotePal.exe",
+          "status": "Success",
+          "detail": null
+        },
+        "commandLine": {
+          "value": "\"/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/NotePal/NotePal.exe\"",
+          "status": "Success",
+          "detail": null
+        },
+        "startTimeUtc": "2026-01-15T16:00:00Z",
+        "architecture": "x64",
+        "sessionId": 0,
+        "file": {
+          "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/NotePal/NotePal.exe",
+          "size": 2048,
+          "lastWriteUtc": "2026-12-06T03:53:49.0428411Z",
+          "sha256": {
+            "value": "0b4492c9ac15f19ca5012cd0d42dc5e1ec58edee604d19fe27191682b50ae3dc",
+            "status": "Success",
+            "detail": null
+          },
+          "signature": {
+            "state": "NotChecked",
+            "publisher": null,
+            "subject": null,
+            "issuer": null,
+            "thumbprint": null,
+            "detail": "Signature verification is not available on this platform."
+          },
+          "fileVersion": null,
+          "productVersion": null,
+          "productName": null,
+          "companyName": null,
+          "fileDescription": null,
+          "originalFilename": null,
+          "architecture": "x64",
+          "status": "Success",
+          "statusDetail": null
+        },
+        "modules": {
+          "value": null,
+          "status": "NoDataFound",
+          "detail": "No modules in the synthetic record."
+        },
+        "windows": [
+          {
+            "handle": 12480,
+            "pid": 4000,
+            "title": "NotePal",
+            "className": "NotePalMain",
+            "ownerHandle": 0,
+            "style": 349110272,
+            "exStyle": 0,
+            "rect": {
+              "left": 100,
+              "top": 100,
+              "right": 900,
+              "bottom": 700
+            },
+            "visible": true,
+            "topMost": false,
+            "layered": false,
+            "clickThrough": false,
+            "toolWindow": false,
+            "noActivate": false
+          }
+        ]
+      },
+      "installed": null,
+      "classification": "Unrelated",
+      "confidence": "Unknown",
+      "explanation": "No relationship indicators were observed. All discovery checks could be run for this application.",
+      "evidence": [],
+      "checksPerformed": [
+        "Parent/child relationship with the game process",
+        "Command line referring to the game",
+        "Game file or product name inside the executable",
+        "Executable or loaded modules located in the game's folders",
+        "Overlay-style window covering the game window",
+        "Start time close to the game's start time",
+        "Imports of cross-process memory APIs",
+        "Installation metadata naming the game"
+      ],
+      "limitations": [],
+      "decision": "Unclassified"
+    }
+  ],
+  "installedApplications": {
+    "value": [
+      {
+        "source": "UninstallRegistry",
+        "displayName": "Rob Run",
+        "publisher": "Synthetic Studio",
+        "installLocation": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun",
+        "version": "1.0.0",
+        "key": "HKLM\\...\\Uninstall\\RobRun (synthetic)",
+        "targetPath": null
+      },
+      {
+        "source": "StartMenu",
+        "displayName": "NotePal",
+        "publisher": null,
+        "installLocation": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/NotePal",
+        "version": null,
+        "key": "NotePal.lnk (synthetic)",
+        "targetPath": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/NotePal/NotePal.exe"
+      }
+    ],
+    "status": "Success",
+    "detail": null
+  },
+  "limitations": [
+    {
+      "area": "Process executable paths",
+      "status": "AccessDenied",
+      "detail": "1 of 7 processes did not expose an executable path (protected or system processes). They are listed with what could be read."
+    }
+  ]
+}

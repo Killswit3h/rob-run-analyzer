@@ -1,0 +1,3 @@
+time_utc,kind,pid,process,endpoint_or_name,detail,source
+2026-12-06T03:53:51.2141260Z,DnsQuery,3000,OverlayHelper.exe,updates.example.invalid,DNS name looked up (name only).,Synthetic
+2026-12-06T03:53:51.4141260Z,NetworkConnection,3000,OverlayHelper.exe,192.0.2.10:443,TCP outbound connection. Metadata only; no content captured.,Synthetic

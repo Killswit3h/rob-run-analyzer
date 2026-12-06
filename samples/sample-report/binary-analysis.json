@@ -1,0 +1,309 @@
+{
+  "applications": [
+    {
+      "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe",
+      "sha256": "82e7527af168e457bcc0685e6759dafb05db45ea7609fd3a50a77f66e6df3521",
+      "size": 3584,
+      "status": "Success",
+      "statusDetail": null,
+      "format": "PE32 (32-bit)",
+      "architecture": "x86",
+      "subsystem": "WindowsCui",
+      "linkTimestampUtc": "2026-12-06T03:53:49Z",
+      "linkerVersion": "48.0",
+      "primaryKind": "DotNetManaged",
+      "kinds": [
+        {
+          "kind": "DotNetManaged",
+          "evidence": "The file has a CLR header and readable .NET metadata."
+        }
+      ],
+      "compiler": [],
+      "runtime": [
+        ".NET (target framework attribute not present)"
+      ],
+      "frameworks": [],
+      "protectionHints": [],
+      "imports": [
+        {
+          "name": "mscoree.dll",
+          "functions": [
+            "_CorExeMain"
+          ],
+          "delayLoaded": false
+        }
+      ],
+      "exports": [],
+      "exportModuleName": null,
+      "sections": [
+        {
+          "name": ".text",
+          "virtualSize": 2364,
+          "rawSize": 2560,
+          "entropy": 4.708,
+          "characteristics": "execute+read+code"
+        },
+        {
+          "name": ".reloc",
+          "virtualSize": 12,
+          "rawSize": 512,
+          "entropy": 0.082,
+          "characteristics": "read"
+        }
+      ],
+      "debug": {
+        "hasDebugDirectory": false,
+        "pdbPath": null,
+        "pdbGuid": null,
+        "pdbAge": null,
+        "pdbFoundBesideBinary": false,
+        "entryTypes": []
+      },
+      "resources": [],
+      "managed": {
+        "assemblyName": "OverlayHelper",
+        "assemblyVersion": "0.0.0.0",
+        "targetFramework": null,
+        "references": [
+          "System.Private.CoreLib, 11.0.0.0",
+          "System.Console, 11.0.0.0"
+        ],
+        "resources": [],
+        "namespaces": [
+          "OverlayHelper",
+          "OverlayHelper.Core"
+        ],
+        "typeCount": 3,
+        "methodCount": 13,
+        "pInvokeModules": [
+          "kernel32.dll",
+          "user32.dll"
+        ],
+        "pInvokeFunctions": [
+          "FindWindowW",
+          "GetAsyncKeyState",
+          "OpenProcess",
+          "ReadProcessMemory",
+          "SetLayeredWindowAttributes"
+        ],
+        "obfuscationHints": []
+      },
+      "hasCertificateTable": false,
+      "hasSymbols": false,
+      "markers": [],
+      "externalTools": [
+        {
+          "tool": "Detect It Easy",
+          "status": "DataUnavailable",
+          "version": null,
+          "output": null,
+          "detail": "Detect It Easy (diec) was not found in /var/folders/bw/ymmpx8p175z_46gb0z1mlj280000gn/T/rra-sample-30d510d799fd4b608465b3f3560f2233/no-tools."
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/render_core.dll",
+      "sha256": "6bc1248f5cf195e8221a8127c2e731de4ec07c757e6fc5469afc8e4d611cd000",
+      "size": 2560,
+      "status": "Success",
+      "statusDetail": null,
+      "format": "PE32+ (64-bit)",
+      "architecture": "x64",
+      "subsystem": "WindowsGui",
+      "linkTimestampUtc": "2023-09-12T06:06:56Z",
+      "linkerVersion": "14.30",
+      "primaryKind": "NativeCpp",
+      "kinds": [
+        {
+          "kind": "NativeCpp",
+          "evidence": "Native code built with a C/C++ toolchain: imports the C/C++ runtime (VCRUNTIME140.dll)."
+        }
+      ],
+      "compiler": [],
+      "runtime": [
+        "C/C++ runtime: VCRUNTIME140.dll"
+      ],
+      "frameworks": [
+        "Dear ImGui (immediate-mode GUI library)",
+        "Direct3D 11"
+      ],
+      "protectionHints": [],
+      "imports": [
+        {
+          "name": "VCRUNTIME140.dll",
+          "functions": [
+            "memcpy",
+            "__C_specific_handler"
+          ],
+          "delayLoaded": false
+        },
+        {
+          "name": "KERNEL32.dll",
+          "functions": [
+            "GetModuleHandleW",
+            "ExitProcess",
+            "Sleep"
+          ],
+          "delayLoaded": false
+        },
+        {
+          "name": "d3d11.dll",
+          "functions": [
+            "D3D11CreateDeviceAndSwapChain"
+          ],
+          "delayLoaded": false
+        },
+        {
+          "name": "USER32.dll",
+          "functions": [
+            "CreateWindowExW",
+            "SetLayeredWindowAttributes",
+            "SendInput",
+            "GetAsyncKeyState"
+          ],
+          "delayLoaded": false
+        },
+        {
+          "name": "dwmapi.dll",
+          "functions": [
+            "DwmExtendFrameIntoClientArea"
+          ],
+          "delayLoaded": false
+        }
+      ],
+      "exports": [],
+      "exportModuleName": null,
+      "sections": [
+        {
+          "name": ".text",
+          "virtualSize": 1,
+          "rawSize": 512,
+          "entropy": 0.02,
+          "characteristics": "execute+read+code"
+        },
+        {
+          "name": ".rdata",
+          "virtualSize": 688,
+          "rawSize": 1024,
+          "entropy": 2.732,
+          "characteristics": "read"
+        }
+      ],
+      "debug": {
+        "hasDebugDirectory": false,
+        "pdbPath": null,
+        "pdbGuid": null,
+        "pdbAge": null,
+        "pdbFoundBesideBinary": false,
+        "entryTypes": []
+      },
+      "resources": [],
+      "managed": null,
+      "hasCertificateTable": false,
+      "hasSymbols": false,
+      "markers": [
+        "Dear ImGui"
+      ],
+      "externalTools": [
+        {
+          "tool": "Detect It Easy",
+          "status": "DataUnavailable",
+          "version": null,
+          "output": null,
+          "detail": "Detect It Easy (diec) was not found in /var/folders/bw/ymmpx8p175z_46gb0z1mlj280000gn/T/rra-sample-30d510d799fd4b608465b3f3560f2233/no-tools."
+        }
+      ],
+      "limitations": []
+    }
+  ],
+  "game": {
+    "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe",
+    "sha256": "6f530bdd92b4723b6f7845adcbe9978e3bff8fa86202d11966d0356b201db901",
+    "size": 2048,
+    "status": "Success",
+    "statusDetail": null,
+    "format": "PE32+ (64-bit)",
+    "architecture": "x64",
+    "subsystem": "WindowsGui",
+    "linkTimestampUtc": "2023-09-12T06:06:56Z",
+    "linkerVersion": "14.30",
+    "primaryKind": "UnityIl2Cpp",
+    "kinds": [
+      {
+        "kind": "UnityIl2Cpp",
+        "evidence": "Unity player layout with IL2CPP: UnityPlayer.dll beside the executable; GameAssembly.dll present; il2cpp_data/Metadata/global-metadata.dat present."
+      },
+      {
+        "kind": "NativeCpp",
+        "evidence": "Native code built with a C/C++ toolchain: imports the C/C++ runtime (VCRUNTIME140.dll)."
+      }
+    ],
+    "compiler": [],
+    "runtime": [
+      "Unity (IL2CPP scripting backend)",
+      "C/C++ runtime: VCRUNTIME140.dll"
+    ],
+    "frameworks": [],
+    "protectionHints": [],
+    "imports": [
+      {
+        "name": "VCRUNTIME140.dll",
+        "functions": [
+          "memcpy",
+          "__C_specific_handler"
+        ],
+        "delayLoaded": false
+      },
+      {
+        "name": "KERNEL32.dll",
+        "functions": [
+          "GetModuleHandleW",
+          "ExitProcess",
+          "Sleep"
+        ],
+        "delayLoaded": false
+      },
+      {
+        "name": "UnityPlayer.dll",
+        "functions": [
+          "UnityMain"
+        ],
+        "delayLoaded": false
+      }
+    ],
+    "exports": [],
+    "exportModuleName": null,
+    "sections": [
+      {
+        "name": ".text",
+        "virtualSize": 1,
+        "rawSize": 512,
+        "entropy": 0.02,
+        "characteristics": "execute+read+code"
+      },
+      {
+        "name": ".rdata",
+        "virtualSize": 360,
+        "rawSize": 512,
+        "entropy": 2.448,
+        "characteristics": "read"
+      }
+    ],
+    "debug": {
+      "hasDebugDirectory": false,
+      "pdbPath": null,
+      "pdbGuid": null,
+      "pdbAge": null,
+      "pdbFoundBesideBinary": false,
+      "entryTypes": []
+    },
+    "resources": [],
+    "managed": null,
+    "hasCertificateTable": false,
+    "hasSymbols": false,
+    "markers": [],
+    "externalTools": [],
+    "limitations": []
+  }
+}

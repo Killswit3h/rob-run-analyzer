@@ -1,0 +1,421 @@
+[
+  {
+    "pid": 1000,
+    "parentPid": 4,
+    "name": "shell_host.exe",
+    "executablePath": {
+      "value": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/System/shell_host.exe",
+      "status": "Success",
+      "detail": null
+    },
+    "commandLine": {
+      "value": "\"/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/System/shell_host.exe\"",
+      "status": "Success",
+      "detail": null
+    },
+    "startTimeUtc": "2026-01-15T15:00:00Z",
+    "architecture": "x64",
+    "sessionId": 0,
+    "file": {
+      "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/System/shell_host.exe",
+      "size": 2048,
+      "lastWriteUtc": "2026-12-06T03:53:49.0429876Z",
+      "sha256": {
+        "value": "72fff4381f844aec92fe301ef7c8522aec2188f59446cd98e450923a51871f6b",
+        "status": "Success",
+        "detail": null
+      },
+      "signature": {
+        "state": "NotChecked",
+        "publisher": null,
+        "subject": null,
+        "issuer": null,
+        "thumbprint": null,
+        "detail": "Signature verification is not available on this platform."
+      },
+      "fileVersion": null,
+      "productVersion": null,
+      "productName": null,
+      "companyName": null,
+      "fileDescription": null,
+      "originalFilename": null,
+      "architecture": "x64",
+      "status": "Success",
+      "statusDetail": null
+    },
+    "modules": {
+      "value": null,
+      "status": "NoDataFound",
+      "detail": "No modules in the synthetic record."
+    },
+    "windows": []
+  },
+  {
+    "pid": 2000,
+    "parentPid": 1000,
+    "name": "rr_client.exe",
+    "executablePath": {
+      "value": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe",
+      "status": "Success",
+      "detail": null
+    },
+    "commandLine": {
+      "value": "\"/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe\" -screen-fullscreen 0",
+      "status": "Success",
+      "detail": null
+    },
+    "startTimeUtc": "2026-01-15T18:00:00Z",
+    "architecture": "x64",
+    "sessionId": 0,
+    "file": {
+      "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe",
+      "size": 2048,
+      "lastWriteUtc": "2026-12-06T03:53:48.5846542Z",
+      "sha256": {
+        "value": "6f530bdd92b4723b6f7845adcbe9978e3bff8fa86202d11966d0356b201db901",
+        "status": "Success",
+        "detail": null
+      },
+      "signature": {
+        "state": "NotChecked",
+        "publisher": null,
+        "subject": null,
+        "issuer": null,
+        "thumbprint": null,
+        "detail": "Signature verification is not available on this platform."
+      },
+      "fileVersion": null,
+      "productVersion": null,
+      "productName": null,
+      "companyName": null,
+      "fileDescription": null,
+      "originalFilename": null,
+      "architecture": "x64",
+      "status": "Success",
+      "statusDetail": null
+    },
+    "modules": {
+      "value": [
+        {
+          "name": "rr_client.exe",
+          "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe"
+        },
+        {
+          "name": "UnityPlayer.dll",
+          "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityPlayer.dll"
+        },
+        {
+          "name": "GameAssembly.dll",
+          "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/GameAssembly.dll"
+        }
+      ],
+      "status": "Success",
+      "detail": null
+    },
+    "windows": [
+      {
+        "handle": 4256,
+        "pid": 2000,
+        "title": "Rob Run",
+        "className": "UnityWndClass",
+        "ownerHandle": 0,
+        "style": 349110272,
+        "exStyle": 256,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080
+        },
+        "visible": true,
+        "topMost": false,
+        "layered": false,
+        "clickThrough": false,
+        "toolWindow": false,
+        "noActivate": false
+      }
+    ]
+  },
+  {
+    "pid": 2100,
+    "parentPid": 2000,
+    "name": "UnityCrashHandler64.exe",
+    "executablePath": {
+      "value": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityCrashHandler64.exe",
+      "status": "Success",
+      "detail": null
+    },
+    "commandLine": {
+      "value": "\"/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityCrashHandler64.exe\" --attach 2000",
+      "status": "Success",
+      "detail": null
+    },
+    "startTimeUtc": "2026-01-15T18:00:02Z",
+    "architecture": "x64",
+    "sessionId": 0,
+    "file": {
+      "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityCrashHandler64.exe",
+      "size": 2048,
+      "lastWriteUtc": "2026-12-06T03:53:48.584916Z",
+      "sha256": {
+        "value": "1e7963dd6750a4f810e55eb916a2ab73b450b848ddc01a9fb6fb6d98cc35dd5e",
+        "status": "Success",
+        "detail": null
+      },
+      "signature": {
+        "state": "NotChecked",
+        "publisher": null,
+        "subject": null,
+        "issuer": null,
+        "thumbprint": null,
+        "detail": "Signature verification is not available on this platform."
+      },
+      "fileVersion": null,
+      "productVersion": null,
+      "productName": null,
+      "companyName": null,
+      "fileDescription": null,
+      "originalFilename": null,
+      "architecture": "x64",
+      "status": "Success",
+      "statusDetail": null
+    },
+    "modules": {
+      "value": null,
+      "status": "NoDataFound",
+      "detail": "No modules in the synthetic record."
+    },
+    "windows": []
+  },
+  {
+    "pid": 3000,
+    "parentPid": 1000,
+    "name": "OverlayHelper.exe",
+    "executablePath": {
+      "value": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe",
+      "status": "Success",
+      "detail": null
+    },
+    "commandLine": {
+      "value": "\"/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe\" --target rr_client.exe",
+      "status": "Success",
+      "detail": null
+    },
+    "startTimeUtc": "2026-01-15T18:00:20Z",
+    "architecture": "x64",
+    "sessionId": 0,
+    "file": {
+      "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe",
+      "size": 3584,
+      "lastWriteUtc": "2026-12-06T03:53:49.0418557Z",
+      "sha256": {
+        "value": "82e7527af168e457bcc0685e6759dafb05db45ea7609fd3a50a77f66e6df3521",
+        "status": "Success",
+        "detail": null
+      },
+      "signature": {
+        "state": "NotChecked",
+        "publisher": null,
+        "subject": null,
+        "issuer": null,
+        "thumbprint": null,
+        "detail": "Signature verification is not available on this platform."
+      },
+      "fileVersion": null,
+      "productVersion": null,
+      "productName": null,
+      "companyName": null,
+      "fileDescription": null,
+      "originalFilename": "OverlayHelper.exe",
+      "architecture": "x86",
+      "status": "Success",
+      "statusDetail": null
+    },
+    "modules": {
+      "value": [
+        {
+          "name": "OverlayHelper.exe",
+          "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe"
+        },
+        {
+          "name": "render_core.dll",
+          "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/render_core.dll"
+        }
+      ],
+      "status": "Success",
+      "detail": null
+    },
+    "windows": [
+      {
+        "handle": 8368,
+        "pid": 3000,
+        "title": "",
+        "className": "OverlayHelperWnd",
+        "ownerHandle": 0,
+        "style": 2483027968,
+        "exStyle": 134742184,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080
+        },
+        "visible": true,
+        "topMost": true,
+        "layered": true,
+        "clickThrough": true,
+        "toolWindow": true,
+        "noActivate": false
+      }
+    ]
+  },
+  {
+    "pid": 4000,
+    "parentPid": 1000,
+    "name": "NotePal.exe",
+    "executablePath": {
+      "value": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/NotePal/NotePal.exe",
+      "status": "Success",
+      "detail": null
+    },
+    "commandLine": {
+      "value": "\"/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/NotePal/NotePal.exe\"",
+      "status": "Success",
+      "detail": null
+    },
+    "startTimeUtc": "2026-01-15T16:00:00Z",
+    "architecture": "x64",
+    "sessionId": 0,
+    "file": {
+      "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/NotePal/NotePal.exe",
+      "size": 2048,
+      "lastWriteUtc": "2026-12-06T03:53:49.0428411Z",
+      "sha256": {
+        "value": "0b4492c9ac15f19ca5012cd0d42dc5e1ec58edee604d19fe27191682b50ae3dc",
+        "status": "Success",
+        "detail": null
+      },
+      "signature": {
+        "state": "NotChecked",
+        "publisher": null,
+        "subject": null,
+        "issuer": null,
+        "thumbprint": null,
+        "detail": "Signature verification is not available on this platform."
+      },
+      "fileVersion": null,
+      "productVersion": null,
+      "productName": null,
+      "companyName": null,
+      "fileDescription": null,
+      "originalFilename": null,
+      "architecture": "x64",
+      "status": "Success",
+      "statusDetail": null
+    },
+    "modules": {
+      "value": null,
+      "status": "NoDataFound",
+      "detail": "No modules in the synthetic record."
+    },
+    "windows": [
+      {
+        "handle": 12480,
+        "pid": 4000,
+        "title": "NotePal",
+        "className": "NotePalMain",
+        "ownerHandle": 0,
+        "style": 349110272,
+        "exStyle": 0,
+        "rect": {
+          "left": 100,
+          "top": 100,
+          "right": 900,
+          "bottom": 700
+        },
+        "visible": true,
+        "topMost": false,
+        "layered": false,
+        "clickThrough": false,
+        "toolWindow": false,
+        "noActivate": false
+      }
+    ]
+  },
+  {
+    "pid": 5000,
+    "parentPid": 1000,
+    "name": "CheatSheetNotes.exe",
+    "executablePath": {
+      "value": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/CheatSheetNotes/CheatSheetNotes.exe",
+      "status": "Success",
+      "detail": null
+    },
+    "commandLine": {
+      "value": "\"/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/CheatSheetNotes/CheatSheetNotes.exe\"",
+      "status": "Success",
+      "detail": null
+    },
+    "startTimeUtc": "2026-01-15T17:00:00Z",
+    "architecture": "x64",
+    "sessionId": 0,
+    "file": {
+      "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/CheatSheetNotes/CheatSheetNotes.exe",
+      "size": 2048,
+      "lastWriteUtc": "2026-12-06T03:53:49.0429239Z",
+      "sha256": {
+        "value": "b3e58ddcdbe38b67d4eee68c822a982f4f7040c3c564421590d6456490f72c05",
+        "status": "Success",
+        "detail": null
+      },
+      "signature": {
+        "state": "NotChecked",
+        "publisher": null,
+        "subject": null,
+        "issuer": null,
+        "thumbprint": null,
+        "detail": "Signature verification is not available on this platform."
+      },
+      "fileVersion": null,
+      "productVersion": null,
+      "productName": null,
+      "companyName": null,
+      "fileDescription": null,
+      "originalFilename": null,
+      "architecture": "x64",
+      "status": "Success",
+      "statusDetail": null
+    },
+    "modules": {
+      "value": null,
+      "status": "NoDataFound",
+      "detail": "No modules in the synthetic record."
+    },
+    "windows": []
+  },
+  {
+    "pid": 6000,
+    "parentPid": 4,
+    "name": "protected_service.exe",
+    "executablePath": {
+      "value": null,
+      "status": "AccessDenied",
+      "detail": "Windows denied access to this process (synthetic)."
+    },
+    "commandLine": {
+      "value": null,
+      "status": "AccessDenied",
+      "detail": "Not exposed (synthetic)."
+    },
+    "startTimeUtc": "2026-01-15T13:00:00Z",
+    "architecture": "x64",
+    "sessionId": 0,
+    "file": null,
+    "modules": {
+      "value": null,
+      "status": "AccessDenied",
+      "detail": "Not exposed (synthetic)."
+    },
+    "windows": []
+  }
+]

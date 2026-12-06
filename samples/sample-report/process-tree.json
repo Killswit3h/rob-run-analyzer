@@ -1,0 +1,46 @@
+[
+  {
+    "pid": 6000,
+    "name": "protected_service.exe",
+    "role": null,
+    "children": []
+  },
+  {
+    "pid": 1000,
+    "name": "shell_host.exe",
+    "role": "Potentially related (Low confidence)",
+    "children": [
+      {
+        "pid": 5000,
+        "name": "CheatSheetNotes.exe",
+        "role": null,
+        "children": []
+      },
+      {
+        "pid": 4000,
+        "name": "NotePal.exe",
+        "role": null,
+        "children": []
+      },
+      {
+        "pid": 3000,
+        "name": "OverlayHelper.exe",
+        "role": "Potentially related (High confidence)",
+        "children": []
+      },
+      {
+        "pid": 2000,
+        "name": "rr_client.exe",
+        "role": "Confirmed game",
+        "children": [
+          {
+            "pid": 2100,
+            "name": "UnityCrashHandler64.exe",
+            "role": "Potentially related (High confidence)",
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+]

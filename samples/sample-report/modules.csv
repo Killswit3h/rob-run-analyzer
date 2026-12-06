@@ -1,0 +1,11 @@
+pid,process,module_name,module_path,status
+1000,shell_host.exe,,,NoDataFound: No modules in the synthetic record.
+2000,rr_client.exe,rr_client.exe,/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe,Success
+2000,rr_client.exe,UnityPlayer.dll,/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityPlayer.dll,Success
+2000,rr_client.exe,GameAssembly.dll,/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/GameAssembly.dll,Success
+2100,UnityCrashHandler64.exe,,,NoDataFound: No modules in the synthetic record.
+3000,OverlayHelper.exe,OverlayHelper.exe,/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe,Success
+3000,OverlayHelper.exe,render_core.dll,/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/render_core.dll,Success
+4000,NotePal.exe,,,NoDataFound: No modules in the synthetic record.
+5000,CheatSheetNotes.exe,,,NoDataFound: No modules in the synthetic record.
+6000,protected_service.exe,,,AccessDenied: Not exposed (synthetic).

@@ -1,0 +1,13 @@
+Rob Run Analyzer
+
+This installs Rob Run Analyzer together with the analysis tools it uses:
+Ghidra, the Eclipse Temurin Java runtime that Ghidra needs, and Detect It Easy.
+Nothing else needs to be installed or configured.
+
+The analyzer only reads. It does not run, change or inject into other programs,
+does not read game memory, and does not send anything over the network.
+Reports are written to Documents\RobRunAnalyzer\Reports.
+
+Use it only on a computer you own or are authorised to analyse.
+
+Licences of the bundled components are in LICENSES.md in the installation folder.

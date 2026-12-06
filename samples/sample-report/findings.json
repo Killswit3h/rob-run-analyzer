@@ -1,0 +1,487 @@
+{
+  "synthetic": true,
+  "note": "Classifications describe a possible relationship to the game. No application is labelled as a cheat by this tool.",
+  "game": {
+    "status": "ConfirmedAutomatically",
+    "explanation": "Confirmed automatically: 5 Unity runtime indicator(s) and the game's name from 3 independent sources.",
+    "process": {
+      "pid": 2000,
+      "name": "rr_client.exe",
+      "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe",
+      "unityBackend": "IL2CPP"
+    }
+  },
+  "candidates": [
+    {
+      "id": "exe:f81e65b13322c7a6",
+      "displayName": "rr_client.exe",
+      "kind": "Process",
+      "executablePath": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe",
+      "pid": 2000,
+      "classification": "ConfirmedGame",
+      "confidence": "High",
+      "explanation": "Confirmed automatically: 5 Unity runtime indicator(s) and the game's name from 3 independent sources.",
+      "evidence": [
+        {
+          "code": "MODULE_UNITYPLAYER",
+          "group": "Runtime:MODULE_UNITYPLAYER",
+          "strength": "Strong",
+          "summary": "The process has UnityPlayer.dll loaded.",
+          "observations": {}
+        },
+        {
+          "code": "MODULE_GAMEASSEMBLY",
+          "group": "Runtime:MODULE_GAMEASSEMBLY",
+          "strength": "Strong",
+          "summary": "The process has GameAssembly.dll loaded (Unity IL2CPP).",
+          "observations": {}
+        },
+        {
+          "code": "WINDOW_UNITY_CLASS",
+          "group": "Runtime:WINDOW_UNITY_CLASS",
+          "strength": "Strong",
+          "summary": "The process owns a window of class UnityWndClass.",
+          "observations": {}
+        },
+        {
+          "code": "FILE_UNITYPLAYER",
+          "group": "Runtime:FILE_UNITYPLAYER",
+          "strength": "Strong",
+          "summary": "UnityPlayer.dll is in the executable's folder.",
+          "observations": {}
+        },
+        {
+          "code": "FILE_DATA_FOLDER",
+          "group": "Runtime:FILE_DATA_FOLDER",
+          "strength": "Strong",
+          "summary": "A Unity data folder (rr_client_Data) is beside the executable.",
+          "observations": {}
+        },
+        {
+          "code": "IDENTITY_APP_INFO",
+          "group": "Identity:IDENTITY_APP_INFO",
+          "strength": "Strong",
+          "summary": "Unity's app.info file names the game (\"Synthetic Studio / Rob Run\").",
+          "observations": {}
+        },
+        {
+          "code": "IDENTITY_WINDOW_TITLE",
+          "group": "Identity:IDENTITY_WINDOW_TITLE",
+          "strength": "Strong",
+          "summary": "A visible window title names the game (\"Rob Run\").",
+          "observations": {}
+        },
+        {
+          "code": "IDENTITY_INSTALL_METADATA",
+          "group": "Identity:IDENTITY_INSTALL_METADATA",
+          "strength": "Strong",
+          "summary": "Windows installation metadata (UninstallRegistry: \"Rob Run\") names the game and points at this executable.",
+          "observations": {}
+        }
+      ],
+      "limitations": [],
+      "ownerDecision": "Unclassified"
+    },
+    {
+      "id": "exe:3cc739a2ea06ed22",
+      "displayName": "OverlayHelper.exe",
+      "kind": "Process",
+      "executablePath": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe",
+      "pid": 3000,
+      "classification": "PotentiallyRelated",
+      "confidence": "High",
+      "explanation": "High confidence: 2 independent indicators of moderate or strong strength support a relationship to the game, including 1 strong. [Strong] The process's command-line arguments contain the game's executable file name. [Moderate] The executable file contains the game's own name(s) as text: \"rr_client.exe\", \"Rob Run\". [Weak] The executable imports OpenProcess together with ReadProcessMemory. Many ordinary tools (debuggers, launchers, monitoring software) do the same. [Weak] The process owns a topmost, layered window covering at least half of the game window. Chat, capture and performance overlays look the same. [Weak] The process started 20 seconds after the game. Timing alone is circumstantial.",
+      "evidence": [
+        {
+          "code": "REF_COMMAND_LINE",
+          "group": "CommandLine",
+          "strength": "Strong",
+          "summary": "The process's command-line arguments contain the game's executable file name.",
+          "observations": {
+            "match": "the game's executable file name"
+          }
+        },
+        {
+          "code": "REF_GAME_NAME_IN_EXECUTABLE",
+          "group": "StaticReference",
+          "strength": "Moderate",
+          "summary": "The executable file contains the game's own name(s) as text: \"rr_client.exe\", \"Rob Run\".",
+          "observations": {
+            "strings": "rr_client.exe|Rob Run"
+          }
+        },
+        {
+          "code": "IMP_PROCESS_MEMORY_APIS",
+          "group": "Imports",
+          "strength": "Weak",
+          "summary": "The executable imports OpenProcess together with ReadProcessMemory. Many ordinary tools (debuggers, launchers, monitoring software) do the same.",
+          "observations": {}
+        },
+        {
+          "code": "WIN_OVERLAY_OVER_GAME",
+          "group": "Window",
+          "strength": "Weak",
+          "summary": "The process owns a topmost, layered window covering at least half of the game window. Chat, capture and performance overlays look the same.",
+          "observations": {
+            "class": "OverlayHelperWnd",
+            "title": "",
+            "clickThrough": "True",
+            "exStyle": "0x080800A8"
+          }
+        },
+        {
+          "code": "TIME_STARTED_NEAR_GAME",
+          "group": "Timing",
+          "strength": "Weak",
+          "summary": "The process started 20 seconds after the game. Timing alone is circumstantial.",
+          "observations": {
+            "deltaSeconds": "20"
+          }
+        }
+      ],
+      "limitations": [],
+      "ownerDecision": "Approved"
+    },
+    {
+      "id": "exe:2180ea3f1e42addd",
+      "displayName": "UnityCrashHandler64.exe",
+      "kind": "Process",
+      "executablePath": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityCrashHandler64.exe",
+      "pid": 2100,
+      "classification": "PotentiallyRelated",
+      "confidence": "High",
+      "explanation": "High confidence: 2 independent indicators of moderate or strong strength support a relationship to the game, including 1 strong. [Strong] This process was started by the game process. [Moderate] The executable is inside the game's installation folder (it may be part of the game itself, such as a crash handler). [Weak] The process started 2 seconds after the game. Timing alone is circumstantial.",
+      "evidence": [
+        {
+          "code": "REL_STARTED_BY_GAME",
+          "group": "Relationship",
+          "strength": "Strong",
+          "summary": "This process was started by the game process.",
+          "observations": {
+            "parentPid": "2000",
+            "gamePid": "2000"
+          }
+        },
+        {
+          "code": "LOC_INSIDE_GAME_FOLDER",
+          "group": "Location",
+          "strength": "Moderate",
+          "summary": "The executable is inside the game's installation folder (it may be part of the game itself, such as a crash handler).",
+          "observations": {
+            "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityCrashHandler64.exe",
+            "gameFolder": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun"
+          }
+        },
+        {
+          "code": "TIME_STARTED_NEAR_GAME",
+          "group": "Timing",
+          "strength": "Weak",
+          "summary": "The process started 2 seconds after the game. Timing alone is circumstantial.",
+          "observations": {
+            "deltaSeconds": "2"
+          }
+        }
+      ],
+      "limitations": [],
+      "ownerDecision": "Unclassified"
+    },
+    {
+      "id": "exe:de540e4e30efc2e5",
+      "displayName": "shell_host.exe",
+      "kind": "Process",
+      "executablePath": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/System/shell_host.exe",
+      "pid": 1000,
+      "classification": "PotentiallyRelated",
+      "confidence": "Low",
+      "explanation": "Low confidence: a single moderate indicator, not confirmed by anything else. [Moderate] This process started the game process (typical of a launcher or store client).",
+      "evidence": [
+        {
+          "code": "REL_STARTED_THE_GAME",
+          "group": "Relationship",
+          "strength": "Moderate",
+          "summary": "This process started the game process (typical of a launcher or store client).",
+          "observations": {
+            "gameParentPid": "1000"
+          }
+        }
+      ],
+      "limitations": [],
+      "ownerDecision": "Unclassified"
+    },
+    {
+      "id": "pid:6000",
+      "displayName": "protected_service.exe",
+      "kind": "Process",
+      "executablePath": null,
+      "pid": 6000,
+      "classification": "Unknown",
+      "confidence": "Unknown",
+      "explanation": "No relationship indicators were observed, but some checks could not be run (see limitations), so the application is left as unknown rather than unrelated.",
+      "evidence": [],
+      "limitations": [
+        {
+          "area": "Executable path",
+          "status": "AccessDenied",
+          "detail": "Windows denied access to this process (synthetic)."
+        },
+        {
+          "area": "Command line",
+          "status": "AccessDenied",
+          "detail": "Not exposed (synthetic)."
+        },
+        {
+          "area": "Loaded modules",
+          "status": "AccessDenied",
+          "detail": "Not exposed (synthetic)."
+        }
+      ],
+      "ownerDecision": "Unclassified"
+    }
+  ],
+  "unrelatedCount": 2,
+  "analysed": [
+    {
+      "id": "exe:3cc739a2ea06ed22",
+      "displayName": "OverlayHelper.exe",
+      "inventory": {
+        "status": "Success",
+        "files": 5,
+        "errors": 0,
+        "truncated": false,
+        "integrity": {
+          "status": "Success",
+          "filesChecked": 5,
+          "changed": [],
+          "missing": [],
+          "detail": "All 5 hashed files had the same SHA-256 at the end of the analysis as at the start."
+        },
+        "limitations": []
+      },
+      "sourceRecovery": {
+        "candidateId": "exe:3cc739a2ea06ed22",
+        "displayName": "OverlayHelper.exe",
+        "classification": "ManagedReconstruction",
+        "explanation": "Class 2 - readable managed-code reconstruction: 4 C# file(s) were reconstructed from 1 .NET assembly file(s) (3 types, 13 methods). This is decompiler output, not the original source.",
+        "originalSourceFiles": [],
+        "symbolFiles": [],
+        "binaries": [
+          {
+            "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe",
+            "method": "ManagedDecompilation",
+            "status": "Success",
+            "detail": "4 reconstructed C# file(s) for 3 types and 13 methods.",
+            "outputDirectory": "/var/folders/bw/ymmpx8p175z_46gb0z1mlj280000gn/T/rra-sample-30d510d799fd4b608465b3f3560f2233/recovered/20261206-035349-052617/OverlayHelper.exe-ea06ed22/OverlayHelper.exe",
+            "filesWritten": 4,
+            "typeCount": 3,
+            "methodCount": 13,
+            "functionCount": 0,
+            "decompiledFunctionCount": 0,
+            "namespaces": [
+              "OverlayHelper",
+              "OverlayHelper.Core"
+            ],
+            "notes": [],
+            "tool": "ILSpy decompiler engine (ICSharpCode.Decompiler 9.1.0)"
+          },
+          {
+            "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/render_core.dll",
+            "method": "NativePseudocode",
+            "status": "DataUnavailable",
+            "detail": "Ghidra was not found in /var/folders/bw/ymmpx8p175z_46gb0z1mlj280000gn/T/rra-sample-30d510d799fd4b608465b3f3560f2233/no-tools.",
+            "outputDirectory": null,
+            "filesWritten": 0,
+            "typeCount": 0,
+            "methodCount": 0,
+            "functionCount": 0,
+            "decompiledFunctionCount": 0,
+            "namespaces": [],
+            "notes": [
+              "Pseudocode is an approximation generated by a decompiler. It is not the original C or C++ source."
+            ],
+            "tool": "Ghidra (headless analyzer)"
+          }
+        ]
+      },
+      "indicators": [
+        {
+          "section": "ESP",
+          "category": "Separate overlay windows",
+          "statement": "Window class \"OverlayHelperWnd\", title \"\", 1920x1080 at (0,0); style 0x94000000, extended style 0x080800A8 (topmost, layered, click-through (WS_EX_TRANSPARENT), tool window (hidden from the taskbar)); no owner window; covers 100% of the game window.",
+          "verified": true,
+          "source": "Window enumeration, PID 3000",
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "ESP",
+          "category": "Process architecture",
+          "statement": "No module from this application's folder was loaded in the game process at discovery time; it ran as a separate process.",
+          "verified": true,
+          "source": "Game process module list",
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "ESP",
+          "category": "Process architecture",
+          "statement": "Separate process \"OverlayHelper.exe\" (PID 3000, x64), parent PID 1000.",
+          "verified": true,
+          "source": "Process enumeration",
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "ESP",
+          "category": "Window styles and ownership",
+          "statement": "OverlayHelper.exe imports window-management functions: SetLayeredWindowAttributes, FindWindowW.",
+          "verified": true,
+          "source": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe",
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "ESP",
+          "category": "Application dependencies",
+          "statement": "OverlayHelper.exe imports cross-process functions: OpenProcess, ReadProcessMemory.",
+          "verified": true,
+          "source": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe",
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "Input",
+          "category": "Documented input-related API usage",
+          "statement": "OverlayHelper.exe imports GetAsyncKeyState.",
+          "verified": true,
+          "source": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe",
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "ESP",
+          "category": "Graphics-related dependencies",
+          "statement": "render_core.dll imports Direct3D 11, Desktop Window Manager API.",
+          "verified": true,
+          "source": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/render_core.dll",
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "ESP",
+          "category": "Rendering-related metadata",
+          "statement": "render_core.dll: Dear ImGui (immediate-mode GUI library).",
+          "verified": true,
+          "source": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/render_core.dll",
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "ESP",
+          "category": "Window styles and ownership",
+          "statement": "render_core.dll imports window-management functions: CreateWindowExW, SetLayeredWindowAttributes, DwmExtendFrameIntoClientArea.",
+          "verified": true,
+          "source": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/render_core.dll",
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "Input",
+          "category": "Documented input-related API usage",
+          "statement": "render_core.dll imports SendInput, GetAsyncKeyState.",
+          "verified": true,
+          "source": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/render_core.dll",
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "ESP",
+          "category": "Process architecture",
+          "statement": "Main executable is x86 PE32 (32-bit), identified as DotNetManaged (.NET (target framework attribute not present)).",
+          "verified": true,
+          "source": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe",
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "Input",
+          "category": "Application architecture",
+          "statement": "Main executable is x86 PE32 (32-bit), identified as DotNetManaged (.NET (target framework attribute not present)).",
+          "verified": true,
+          "source": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe",
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "ESP",
+          "category": "Relevant configuration files",
+          "statement": "settings.json has setting names that mention display or overlay terms: overlay, espBoxes, drawDistance. Values were not copied.",
+          "verified": true,
+          "source": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/settings.json",
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "Input",
+          "category": "Relevant configuration files",
+          "statement": "settings.json has setting names that mention input or targeting terms: aim, fov, smoothing, hotkey. Values were not copied.",
+          "verified": true,
+          "source": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/settings.json",
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "ESP",
+          "category": "Hypothesis",
+          "statement": "A topmost layered window over the game together with a graphics API dependency is consistent with drawing on a separate transparent overlay window rather than inside the game's own renderer. This was not observed directly.",
+          "verified": false,
+          "source": null,
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "ESP",
+          "category": "Hypothesis",
+          "statement": "Imports of ReadProcessMemory show the program is able to read another process's memory. Which process it reads, if any, and what data, was not observed: the analyzer does not read or trace protected memory.",
+          "verified": false,
+          "source": null,
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "Input",
+          "category": "Hypothesis",
+          "statement": "Imports of SendInput, mouse_event, keybd_event or SetCursorPos show the program is able to generate input events. Whether, when and why it does so was not observed.",
+          "verified": false,
+          "source": null,
+          "candidateId": "exe:3cc739a2ea06ed22"
+        },
+        {
+          "section": "Input",
+          "category": "Hypothesis",
+          "statement": "Imports of key-state, hook, raw-input or hot-key functions are consistent with the program reacting to keyboard or mouse buttons (for example hot keys). Ordinary applications use the same functions.",
+          "verified": false,
+          "source": null,
+          "candidateId": "exe:3cc739a2ea06ed22"
+        }
+      ]
+    }
+  ],
+  "runtime": {
+    "status": "Success",
+    "mode": "Synthetic playback",
+    "detail": "Events were played back from a synthetic test script, not observed on a real system.",
+    "events": 6,
+    "stoppedEarly": false,
+    "limitations": []
+  },
+  "limitations": [
+    {
+      "area": "Process executable paths",
+      "status": "AccessDenied",
+      "detail": "1 of 7 processes did not expose an executable path (protected or system processes). They are listed with what could be read."
+    },
+    {
+      "area": "Detect It Easy",
+      "status": "DataUnavailable",
+      "detail": "Detect It Easy (diec) was not found in /var/folders/bw/ymmpx8p175z_46gb0z1mlj280000gn/T/rra-sample-30d510d799fd4b608465b3f3560f2233/no-tools. (2 files)"
+    },
+    {
+      "area": "Source recovery",
+      "status": "DataUnavailable",
+      "detail": "render_core.dll: Ghidra was not found in /var/folders/bw/ymmpx8p175z_46gb0z1mlj280000gn/T/rra-sample-30d510d799fd4b608465b3f3560f2233/no-tools."
+    }
+  ],
+  "completedStages": [
+    "Inventory",
+    "Binary analysis",
+    "Source recovery",
+    "Runtime diagnostics",
+    "Integrity verification",
+    "Architecture indicators"
+  ],
+  "stopped": false
+}

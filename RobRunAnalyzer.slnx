@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RobRunAnalyzer.App/RobRunAnalyzer.App.csproj" />
+    <Project Path="src/RobRunAnalyzer.Core/RobRunAnalyzer.Core.csproj" />
+    <Project Path="src/RobRunAnalyzer.Windows/RobRunAnalyzer.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RobRunAnalyzer.Core.Tests/RobRunAnalyzer.Core.Tests.csproj" />
+    <Project Path="tests/RobRunAnalyzer.Fixtures/RobRunAnalyzer.Fixtures.csproj" />
+    <Project Path="tests/RobRunAnalyzer.Windows.Tests/RobRunAnalyzer.Windows.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/SampleReport/SampleReport.csproj" />
+  </Folder>
+</Solution>

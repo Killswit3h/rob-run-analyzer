@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "system": {
+    "machineArchitecture": "Arm64",
+    "osDescription": "macOS 27.2.0",
+    "osVersion": "Unix 27.2.0",
+    "processorCount": 18,
+    "isElevated": false,
+    "analyzerVersion": "1.0.0.0",
+    "capturedUtc": "2026-12-06T03:53:49.152143Z",
+    "timeZone": "UTC"
+  },
+  "discoveryStartedUtc": "2026-12-06T03:53:49.118401Z",
+  "discoveryFinishedUtc": "2026-12-06T03:53:49.146987Z",
+  "analysisSession": "20261206-035349-052617",
+  "analysisStartedUtc": "2026-12-06T03:53:49.159264Z",
+  "analysisFinishedUtc": "2026-12-06T03:53:49.402346Z",
+  "completedStages": [
+    "Inventory",
+    "Binary analysis",
+    "Source recovery",
+    "Runtime diagnostics",
+    "Integrity verification",
+    "Architecture indicators"
+  ],
+  "stopped": false
+}

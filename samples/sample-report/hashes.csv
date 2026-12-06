@@ -1,0 +1,11 @@
+sha256,path,size_bytes,source,verified_unchanged_at_end
+72fff4381f844aec92fe301ef7c8522aec2188f59446cd98e450923a51871f6b,/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/System/shell_host.exe,2048,running process executable,
+6f530bdd92b4723b6f7845adcbe9978e3bff8fa86202d11966d0356b201db901,/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe,2048,running process executable,
+1e7963dd6750a4f810e55eb916a2ab73b450b848ddc01a9fb6fb6d98cc35dd5e,/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/UnityCrashHandler64.exe,2048,running process executable,
+82e7527af168e457bcc0685e6759dafb05db45ea7609fd3a50a77f66e6df3521,/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe,3584,running process executable,
+0b4492c9ac15f19ca5012cd0d42dc5e1ec58edee604d19fe27191682b50ae3dc,/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/NotePal/NotePal.exe,2048,running process executable,
+b3e58ddcdbe38b67d4eee68c822a982f4f7040c3c564421590d6456490f72c05,/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/CheatSheetNotes/CheatSheetNotes.exe,2048,running process executable,
+6bc1248f5cf195e8221a8127c2e731de4ec07c757e6fc5469afc8e4d611cd000,/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/render_core.dll,2560,inventory: OverlayHelper.exe,yes
+ad130c509463bc68ddf1f87edf29aa054736bc56351acf01312a1a977491cc1a,/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/settings.json,183,inventory: OverlayHelper.exe,yes
+b8864c0e4fb8fc00330c88b435b3a914e047d4d2721775f79a7f7e42b73d6552,/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/readme-copy.txt,24,inventory: OverlayHelper.exe,yes
+b8864c0e4fb8fc00330c88b435b3a914e047d4d2721775f79a7f7e42b73d6552,/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/readme.txt,24,inventory: OverlayHelper.exe,yes

@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "timeUtc": "2026-12-06T03:53:49.117116Z",
+    "action": "consent.granted",
+    "detail": "The person signed in as \"synthetic-owner\" confirmed they own or are authorised to analyse this computer and approved diagnostic collection."
+  },
+  {
+    "id": 2,
+    "timeUtc": "2026-12-06T03:53:49.156097Z",
+    "action": "candidate.approved",
+    "detail": "OverlayHelper.exe (/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe)"
+  },
+  {
+    "id": 3,
+    "timeUtc": "2026-12-06T03:53:49.156324Z",
+    "action": "candidate.rejected",
+    "detail": "CheatSheetNotes.exe (/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/CheatSheetNotes/CheatSheetNotes.exe)"
+  },
+  {
+    "id": 4,
+    "timeUtc": "2026-12-06T03:53:49.162482Z",
+    "action": "analysis.start",
+    "detail": "Session 20261206-035349-052617; approved: OverlayHelper.exe"
+  },
+  {
+    "id": 5,
+    "timeUtc": "2026-12-06T03:53:49.212994Z",
+    "action": "runtime.start",
+    "detail": "Read-only monitoring for 1 s; watching PIDs 3000, 2000"
+  },
+  {
+    "id": 6,
+    "timeUtc": "2026-12-06T03:53:49.213322Z",
+    "action": "inventory.start",
+    "detail": "OverlayHelper.exe"
+  },
+  {
+    "id": 7,
+    "timeUtc": "2026-12-06T03:53:49.218765Z",
+    "action": "inventory.finish",
+    "detail": "OverlayHelper.exe: Success, 5 files, 0 errors"
+  },
+  {
+    "id": 8,
+    "timeUtc": "2026-12-06T03:53:49.222261Z",
+    "action": "binary.finish",
+    "detail": "OverlayHelper.exe: 2 binary file(s) analysed statically"
+  },
+  {
+    "id": 9,
+    "timeUtc": "2026-12-06T03:53:49.225343Z",
+    "action": "recovery.start",
+    "detail": "OverlayHelper.exe"
+  },
+  {
+    "id": 10,
+    "timeUtc": "2026-12-06T03:53:49.388846Z",
+    "action": "recovery.finish",
+    "detail": "OverlayHelper.exe: class 2 (ManagedReconstruction)"
+  },
+  {
+    "id": 11,
+    "timeUtc": "2026-12-06T03:53:49.390796Z",
+    "action": "runtime.finish",
+    "detail": "Synthetic playback: Success, 6 events"
+  },
+  {
+    "id": 12,
+    "timeUtc": "2026-12-06T03:53:49.39295Z",
+    "action": "integrity.check",
+    "detail": "OverlayHelper.exe: All 5 hashed files had the same SHA-256 at the end of the analysis as at the start."
+  },
+  {
+    "id": 13,
+    "timeUtc": "2026-12-06T03:53:49.402907Z",
+    "action": "analysis.finish",
+    "detail": "Session 20261206-035349-052617 finished."
+  }
+]

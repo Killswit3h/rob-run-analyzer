@@ -1,0 +1,40 @@
+{
+  "binaries": [
+    {
+      "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe",
+      "debug": {
+        "hasDebugDirectory": false,
+        "pdbPath": null,
+        "pdbGuid": null,
+        "pdbAge": null,
+        "pdbFoundBesideBinary": false,
+        "entryTypes": []
+      },
+      "hasSymbols": false,
+      "exportedNames": 0,
+      "managedTypes": 3,
+      "managedMethods": 13,
+      "namespaces": [
+        "OverlayHelper",
+        "OverlayHelper.Core"
+      ]
+    },
+    {
+      "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/render_core.dll",
+      "debug": {
+        "hasDebugDirectory": false,
+        "pdbPath": null,
+        "pdbGuid": null,
+        "pdbAge": null,
+        "pdbFoundBesideBinary": false,
+        "entryTypes": []
+      },
+      "hasSymbols": false,
+      "exportedNames": 0,
+      "managedTypes": null,
+      "managedMethods": null,
+      "namespaces": []
+    }
+  ],
+  "symbolFiles": []
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/OverlayHelper.exe",
+    "status": "Success",
+    "format": "PE32 (32-bit)",
+    "architecture": "x86",
+    "kind": "DotNetManaged",
+    "kindEvidence": [
+      {
+        "kind": "DotNetManaged",
+        "evidence": "The file has a CLR header and readable .NET metadata."
+      }
+    ],
+    "compiler": [],
+    "runtime": [
+      ".NET (target framework attribute not present)"
+    ],
+    "linkerVersion": "48.0",
+    "linkTimestampUtc": "2026-12-06T03:53:49Z",
+    "frameworks": [],
+    "protectionHints": [],
+    "targetFramework": null,
+    "detectItEasy": {
+      "status": "DataUnavailable",
+      "detail": "Detect It Easy (diec) was not found in /var/folders/bw/ymmpx8p175z_46gb0z1mlj280000gn/T/rra-sample-30d510d799fd4b608465b3f3560f2233/no-tools.",
+      "detections": []
+    }
+  },
+  {
+    "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Apps/OverlayHelper/render_core.dll",
+    "status": "Success",
+    "format": "PE32+ (64-bit)",
+    "architecture": "x64",
+    "kind": "NativeCpp",
+    "kindEvidence": [
+      {
+        "kind": "NativeCpp",
+        "evidence": "Native code built with a C/C++ toolchain: imports the C/C++ runtime (VCRUNTIME140.dll)."
+      }
+    ],
+    "compiler": [],
+    "runtime": [
+      "C/C++ runtime: VCRUNTIME140.dll"
+    ],
+    "linkerVersion": "14.30",
+    "linkTimestampUtc": "2023-09-12T06:06:56Z",
+    "frameworks": [
+      "Dear ImGui (immediate-mode GUI library)",
+      "Direct3D 11"
+    ],
+    "protectionHints": [],
+    "targetFramework": null,
+    "detectItEasy": {
+      "status": "DataUnavailable",
+      "detail": "Detect It Easy (diec) was not found in /var/folders/bw/ymmpx8p175z_46gb0z1mlj280000gn/T/rra-sample-30d510d799fd4b608465b3f3560f2233/no-tools.",
+      "detections": []
+    }
+  },
+  {
+    "path": "/private/tmp/claude-501/s/546936701040/scratchpad/SyntheticPC/Games/RobRun/rr_client.exe",
+    "status": "Success",
+    "format": "PE32+ (64-bit)",
+    "architecture": "x64",
+    "kind": "UnityIl2Cpp",
+    "kindEvidence": [
+      {
+        "kind": "UnityIl2Cpp",
+        "evidence": "Unity player layout with IL2CPP: UnityPlayer.dll beside the executable; GameAssembly.dll present; il2cpp_data/Metadata/global-metadata.dat present."
+      },
+      {
+        "kind": "NativeCpp",
+        "evidence": "Native code built with a C/C++ toolchain: imports the C/C++ runtime (VCRUNTIME140.dll)."
+      }
+    ],
+    "compiler": [],
+    "runtime": [
+      "Unity (IL2CPP scripting backend)",
+      "C/C++ runtime: VCRUNTIME140.dll"
+    ],
+    "linkerVersion": "14.30",
+    "linkTimestampUtc": "2023-09-12T06:06:56Z",
+    "frameworks": [],
+    "protectionHints": [],
+    "targetFramework": null,
+    "detectItEasy": null
+  }
+]
