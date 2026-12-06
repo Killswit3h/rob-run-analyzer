@@ -129,6 +129,8 @@ public sealed class InventoryService(FileIdentityReader files, IAppLog log)
             FileIdentity identity = files.Read(path, ct, hash: length <= options.MaxHashBytes, verifySignature: isBinary);
             if (identity.Status != CollectionStatus.Success)
                 errors.Add(new InventoryError(path, identity.Status, identity.StatusDetail ?? "File could not be read."));
+            else if (length <= options.MaxHashBytes && identity.Sha256.Status is (CollectionStatus.AccessDenied or CollectionStatus.Failed))
+                errors.Add(new InventoryError(path, identity.Sha256.Status, "The file is listed but its contents could not be read for hashing: " + (identity.Sha256.Detail ?? "no detail")));
 
             string? duplicateOf = null;
             if (identity.Sha256.Value is { } hash && identity.Size > 0)
