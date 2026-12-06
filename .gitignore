@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+publish/
+dist/
+tools/bundle/
+TestResults/
+.DS_Store
+graft/
