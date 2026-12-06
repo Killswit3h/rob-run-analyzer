@@ -75,7 +75,11 @@ Remove-Item -Force (Join-Path $jdk.FullName 'lib\src.zip') -ErrorAction Silently
 
 # ---- Detect It Easy
 $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/horsicq/DIE-engine/releases/latest' -Headers $headers
-$asset = $release.assets | Where-Object { $_.name -match '^die_win64_portable_.*\.zip$' } | Select-Object -First 1
+$asset = $null
+foreach ($pattern in '^die_win64_portable_.*\.zip$', '^die_win64_\d[\d.]*\.zip$', '^die_win64_qt6_.*\.zip$') {
+    $asset = $release.assets | Where-Object { $_.name -match $pattern } | Select-Object -First 1
+    if ($asset) { break }
+}
 if (-not $asset) { throw "No Detect It Easy win64 portable archive was found. Assets: $(($release.assets | ForEach-Object name) -join ', ')" }
 $expected = $null
 if ($asset.digest -and $asset.digest -match '^sha256:([0-9a-fA-F]{64})$') { $expected = $Matches[1] }
