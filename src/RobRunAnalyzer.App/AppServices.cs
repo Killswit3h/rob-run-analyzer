@@ -40,7 +40,7 @@ public sealed class AppServices : IDisposable
         Analysis = new AnalysisEngine(
             Inventory, new PeAnalyzer(), new DieRunner(Tools, Log),
             new SourceRecoveryService(new ManagedDecompiler(Log), new GhidraRunner(Tools, Log), Log),
-            new WindowsRuntimeMonitor(Log), Store, Log);
+            new CheatMemoryMonitor(Log), Store, Log);
         Reports = new ReportWriter(Log);
         Log.Info("app", "Services started", new { elevated = IsElevated, tools = Tools.ToolsDirectory, ghidra = Tools.GhidraAvailable, die = Tools.DieConsole is not null });
     }

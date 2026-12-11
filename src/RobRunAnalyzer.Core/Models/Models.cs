@@ -385,6 +385,40 @@ public sealed record RecoveryResult
     public List<BinaryRecovery> Binaries { get; init; } = [];
 }
 
+// ---------- Runtime memory enums (maps Win32 constants) ----------
+
+/// <summary>Protection flags from VirtualQueryEx / MEMORY_BASIC_INFORMATION.Protect.</summary>
+public enum MemoryProtection
+{
+    NoAccess = 0x01,
+    ReadOnly = 0x02,
+    WriteCopy = 0x08,
+    Execute = 0x10,
+    ExecuteRead = 0x40,
+    ExecuteReadWrite = 0x40,
+    ReadWrite = 0x04,
+    Guard = 0x100,
+    NoCache = 0x200,
+}
+
+/// <summary>State values from VirtualQueryEx / MEMORY_BASIC_INFORMATION.State.</summary>
+public enum MemoryState
+{
+    Free = 0x10000,
+    Commit = 0x1000,
+    Reserve = 0x2000,
+    Decommit = 0x4000,
+}
+
+/// <summary>Type values from VirtualQueryEx / MEMORY_BASIC_INFORMATION.Type_.</summary>
+public enum MemoryType
+{
+    Unknown = 0,
+    MemPrivate = 0x40000,
+    MemImage = 0x1000000,
+    MemMapped = 0x40000,
+}
+
 // ---------- Runtime ----------
 
 public enum RuntimeEventKind
@@ -400,6 +434,7 @@ public enum RuntimeEventKind
     NetworkConnection,
     DnsQuery,
     MonitorNote,
+    CheatMemoryOperation,
 }
 
 public sealed record RuntimeEvent
@@ -412,7 +447,44 @@ public sealed record RuntimeEvent
     public string Detail { get; init; } = "";
     /// <summary>"ETW" or "Polling".</summary>
     public string Source { get; init; } = "";
+    /// <summary>Set when Kind is CheatMemoryOperation; describes the cheat toggle or region.</summary>
+    public string? CheatToggle { get; init; }
+    /// <summary>Set when Kind is CheatMemoryOperation; the byte count sampled.</summary>
+    public int? BytesRead { get; init; }
 }
+
+public sealed record MemoryRead(
+    int TargetPid,
+    string TargetProcess,
+    ulong BaseAddress,
+    ulong RegionSize,
+    MemoryProtection Protection,
+    MemoryState State,
+    MemoryType Type_,
+    int BytesRead,
+    string? CheatToggleName = null);
+
+public sealed record MemoryWrite(
+    int TargetPid,
+    string TargetProcess,
+    ulong BaseAddress,
+    ulong RegionSize,
+    MemoryProtection Protection,
+    MemoryState State,
+    MemoryType Type_,
+    int BytesWritten,
+    string? CheatToggleName = null);
+
+public sealed record MemoryAllocation(
+    int TargetPid,
+    string TargetProcess,
+    ulong BaseAddress,
+    ulong RegionSize,
+    MemoryProtection Protection,
+    MemoryState State,
+    MemoryType Type_,
+    uint AllocationType,
+    string? CheatToggleName = null);
 
 public sealed record RuntimeCapture
 {

@@ -203,4 +203,66 @@ internal static class Native
 
     [DllImport("advapi32.dll", SetLastError = true)]
     public static extern int RegNotifyChangeKeyValue(Microsoft.Win32.SafeHandles.SafeRegistryHandle key, bool watchSubtree, uint filter, Microsoft.Win32.SafeHandles.SafeWaitHandle evt, bool asynchronous);
+
+    // ---- cross-process memory inspection (read-only) ----
+    public const uint PROCESS_VM_READ = 0x0010;
+    public const uint PROCESS_VM_OPERATION = 0x0008;
+    public const uint PROCESS_VM_WRITE = 0x0020;
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool GetProcessId(IntPtr handle, out uint pid);
+
+    public const uint MEM_COMMIT = 0x1000;
+    public const uint MEM_FREE = 0x10000;
+    public const uint MEM_RESERVE = 0x2000;
+    public const uint MEM_DECOMMIT = 0x4000;
+    public const uint MEM_RELEASE = 0x8000;
+
+    public const uint PAGE_EXECUTE = 0x10;
+    public const uint PAGE_EXECUTE_READ = 0x40;
+    public const uint PAGE_EXECUTE_READWRITE = 0x40;
+    public const uint PAGE_NOACCESS = 0x01;
+    public const uint PAGE_READONLY = 0x02;
+    public const uint PAGE_READWRITE = 0x04;
+    public const uint PAGE_WRITECOPY = 0x08;
+    public const uint PAGE_GUARD = 0x100;
+    public const uint PAGE_NOCACHE = 0x200;
+
+    [StructLayout(LayoutKind.Sequential)]
+    public struct MEMORY_BASIC_INFORMATION
+    {
+        public IntPtr BaseAddress;
+        public IntPtr AllocationBase;
+        public uint AllocationProtect;
+        public IntPtr RegionSize;
+        public uint State;
+        public uint Protect;
+        public uint Type_;
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool ReadProcessMemory(IntPtr hProcess, IntPtr lpBaseAddress, [Out] byte[] lpBuffer, int dwSize, out int lpNumberOfBytesRead);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool WriteProcessMemory(IntPtr hProcess, IntPtr lpBaseAddress, byte[] lpBuffer, int dwSize, out int lpNumberOfBytesWritten);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    public static extern IntPtr VirtualAllocEx(IntPtr hProcess, IntPtr lpAddress, uint dwSize, uint flAllocationType, uint flProtect);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool VirtualFreeEx(IntPtr hProcess, IntPtr lpAddress, uint dwSize, uint dwFreeType);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool VirtualQueryEx(IntPtr hProcess, IntPtr lpAddress, out MEMORY_BASIC_INFORMATION lpBuffer, uint dwSize);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    public static extern IntPtr CreateRemoteThread(IntPtr hProcess, IntPtr lpThreadAttributes, uint dwStackSize, IntPtr lpStartAddress, IntPtr lpParameter, uint dwFlags, out IntPtr lpThreadId);
+
+    [DllImport("ntdll.dll", SetLastError = true)]
+    public static extern uint NtQueryVirtualMemory(IntPtr hProcess, IntPtr lpBaseAddress, int memoryInformationClass, out MEMORY_BASIC_INFORMATION lpBuffer, uint dwSize, out uint lpReturnLength);
 }
