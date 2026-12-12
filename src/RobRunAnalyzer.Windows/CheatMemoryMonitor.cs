@@ -16,7 +16,7 @@ namespace RobRunAnalyzer.Windows;
 public sealed class CheatMemoryMonitor(IAppLog log) : IRuntimeMonitor
 {
     private const string CheatProcessName = "hardwareui.exe";
-    private const string CheatTogglesPath = "/tmp/hwui_cheat_toggles.json";
+    private const string CheatTogglesPath = "hwui_cheat_toggles.json";
     private const int PageScanChunk = 256; // bytes per ReadProcessMemory call per page
 
     private sealed class Sink(IProgress<RuntimeEvent>? live)
