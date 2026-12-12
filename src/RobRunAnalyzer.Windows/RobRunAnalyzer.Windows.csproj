@@ -10,4 +10,7 @@
     <PackageReference Include="System.Management" Version="10.*" />
     <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="3.*" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="hwui_cheat_toggles.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

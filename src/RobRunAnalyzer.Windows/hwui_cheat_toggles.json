@@ -1,0 +1,184 @@
+{
+  "cheat_toggles": {
+    "metadata": {
+      "binary": "hardwareui.exe",
+      "size_bytes": 2399232,
+      "format": "PE32+ executable (GUI) x86-64, for MS Windows",
+      "total_unique_strings": 29122,
+      "total_cheat_toggles": 32,
+      "target_domain": "robrungame.com"
+    },
+    "toggles": [
+      {
+        "name": "keyToggle.aimbot",
+        "category": "Aimbot",
+        "function": "Aim assist / auto-aim on target players"
+      },
+      {
+        "name": "keyToggle.targeting",
+        "category": "Targeting",
+        "function": "Main targeting system toggle"
+      },
+      {
+        "name": "keyToggle.keepTarget",
+        "category": "Targeting",
+        "function": "Lock onto target until released/deselected"
+      },
+      {
+        "name": "keyToggle.visibleOnly",
+        "category": "Targeting",
+        "function": "Only target/ESP players currently visible on screen"
+      },
+      {
+        "name": "keyToggle.fovCircle",
+        "category": "Aimbot",
+        "function": "Visual FOV (field of view) circle indicator"
+      },
+      {
+        "name": "keyToggle.skeleton",
+        "category": "ESP",
+        "function": "Draw skeleton bone structure on players"
+      },
+      {
+        "name": "keyToggle.healthBars",
+        "category": "ESP",
+        "function": "Draw health bars on players"
+      },
+      {
+        "name": "keyToggle.armorBars",
+        "category": "ESP",
+        "function": "Draw armor bars on players"
+      },
+      {
+        "name": "keyToggle.names",
+        "category": "ESP",
+        "function": "Display player names in ESP"
+      },
+      {
+        "name": "keyToggle.distances",
+        "category": "ESP",
+        "function": "Display distance to players"
+      },
+      {
+        "name": "keyToggle.arrows",
+        "category": "ESP",
+        "function": "Directional arrows pointing to off-screen players"
+      },
+      {
+        "name": "keyToggle.visibleEsp",
+        "category": "ESP",
+        "function": "ESP only for currently visible players (screen culling)"
+      },
+      {
+        "name": "keyToggle.weapons",
+        "category": "ESP",
+        "function": "Display current weapon of each player in ESP"
+      },
+      {
+        "name": "keyToggle.vehEsp",
+        "category": "Vehicle ESP",
+        "function": "Vehicle entity/surface projection (ESP on vehicles)"
+      },
+      {
+        "name": "keyToggle.showCivilians",
+        "category": "Role Filter",
+        "function": "Show/ESP civilian players"
+      },
+      {
+        "name": "keyToggle.showClan",
+        "category": "Role Filter",
+        "function": "Show/ESP clan/organization members"
+      },
+      {
+        "name": "keyToggle.showCops",
+        "category": "Role Filter",
+        "function": "Show/ESP police/cop players"
+      },
+      {
+        "name": "keyToggle.showKnocked",
+        "category": "Role Filter",
+        "function": "Show/ESP knocked-out players"
+      },
+      {
+        "name": "keyToggle.showPrisoners",
+        "category": "Role Filter",
+        "function": "Show/ESP prisoner players"
+      },
+      {
+        "name": "keyToggle.showRobbers",
+        "category": "Role Filter",
+        "function": "Show/ESP robber players"
+      },
+      {
+        "name": "keyToggle.showOtherRoles",
+        "category": "Role Filter",
+        "function": "Show/ESP other/unknown role players"
+      },
+      {
+        "name": "keyToggle.ignoreKnocked",
+        "category": "Role Filter",
+        "function": "Exclude knocked players from targeting/ESP"
+      },
+      {
+        "name": "keyToggle.skipTeam",
+        "category": "Role Filter",
+        "function": "Skip/ignore team members (teammate filtering)"
+      },
+      {
+        "name": "keyToggle.roles",
+        "category": "Role Filter",
+        "function": "Display player roles in ESP"
+      },
+      {
+        "name": "keyToggle.dropped",
+        "category": "Loot",
+        "function": "ESP on dropped loot on ground"
+      },
+      {
+        "name": "keyToggle.instantLoot",
+        "category": "Loot",
+        "function": "Instant pickup of loot items"
+      },
+      {
+        "name": "keyToggle.trunks",
+        "category": "Loot",
+        "function": "ESP on storage trunks/caches"
+      },
+      {
+        "name": "keyToggle.bagCash",
+        "category": "Loot",
+        "function": "ESP on bags containing cash"
+      },
+      {
+        "name": "keyToggle.growTableEsp",
+        "category": "Loot",
+        "function": "ESP on growth/currency tables or dynamic loot"
+      },
+      {
+        "name": "keyToggle.baseHud",
+        "category": "HUD",
+        "function": "Base HUD overlay toggle"
+      },
+      {
+        "name": "keyToggle.crosshair",
+        "category": "HUD",
+        "function": "Custom crosshair display"
+      },
+      {
+        "name": "keyToggle.brand",
+        "category": "Cosmetic",
+        "function": "Cheat software branding/watermark"
+      }
+    ],
+    "categories": {
+      "ESP": 12,
+      "Aimbot": 2,
+      "Targeting": 3,
+      "Vehicle ESP": 1,
+      "Role Filter": 10,
+      "Loot": 5,
+      "HUD": 2,
+      "Cosmetic": 1
+    }
+  }
+}

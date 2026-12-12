@@ -118,8 +118,15 @@ public sealed class CheatMemoryMonitor(IAppLog log) : IRuntimeMonitor
     {
         try
         {
-            if (!File.Exists(CheatTogglesPath)) return [];
-            var raw = await File.ReadAllTextAsync(CheatTogglesPath).ConfigureAwait(false);
+            // Resolve next to the executable first, then fall back to the working directory.
+            // In-app "Restart as administrator" (runas) launches with CWD = C:\Windows\System32,
+            // which would break a pure-relative path.
+            string path = Path.IsPathRooted(CheatTogglesPath) ? CheatTogglesPath
+                : Path.Combine(AppContext.BaseDirectory, CheatTogglesPath);
+            if (!File.Exists(path) && File.Exists(CheatTogglesPath))
+                path = CheatTogglesPath;
+            if (!File.Exists(path)) return [];
+            var raw = await File.ReadAllTextAsync(path).ConfigureAwait(false);
             using var doc = JsonDocument.Parse(raw);
             var toggles = doc.RootElement
                 .GetProperty("cheat_toggles")
@@ -133,7 +140,7 @@ public sealed class CheatMemoryMonitor(IAppLog log) : IRuntimeMonitor
                 })
                 .Where(t => !string.IsNullOrEmpty(t.Name))
                 .ToList();
-            log.Info("cheat-monitor", $"Loaded {toggles.Count} cheat toggles from {CheatTogglesPath}", null);
+            log.Info("cheat-monitor", $"Loaded {toggles.Count} cheat toggles from {path}", null);
             return toggles;
         }
         catch (Exception ex)
@@ -209,7 +216,8 @@ public sealed class CheatMemoryMonitor(IAppLog log) : IRuntimeMonitor
 
     /// <summary>
     /// Scans a single memory region in one pass — reads each chunk once,
-    /// then checks all 33 toggle strings against that chunk before reading the next.
+    /// then checks every toggle string against the chunk plus the tail carried
+    /// over from the previous chunk, so matches spanning chunk boundaries are caught.
     /// </summary>
     private bool ScanRegion(IntPtr processHandle, IntPtr baseAddress, IntPtr regionSize, List<CheatToggleEntry> cheatToggles, Sink sink, int cheatPid)
     {
@@ -236,11 +244,22 @@ public sealed class CheatMemoryMonitor(IAppLog log) : IRuntimeMonitor
             patterns[i] = Encoding.ASCII.GetBytes(cheatToggles[i].Name);
         }
 
-        // Window + lookahead buffer to catch matches spanning chunk boundaries
-        var window = new byte[PageScanChunk + 28];
-        long offset = 0;
-        int windowRead = 0;
+        // Each chunk is read into window[0..toRead-1]. The last bytes of the previous chunk are
+        // kept in a dedicated tail buffer so the next ReadProcessMemory call cannot clobber them;
+        // the scan buffer is composed as tail + chunk, so matches spanning chunk boundaries are
+        // caught. A match is reported only when it starts at index >= (tailLen - plen + 1):
+        //   - matches fully inside the fresh chunk  -> reported by this pass;
+        //   - matches spanning the chunk boundary   -> start inside the tail, reported here;
+        //   - matches fully inside the previous chunk -> already reported by the previous pass.
+        // Every absolute position is therefore reported exactly once, and every byte of the
+        // region is scanned.
+        const int TailMax = 28; // >= longest toggle name (24 chars)
+        var window = new byte[PageScanChunk];
+        var tail = new byte[TailMax];
+        var scan = new byte[TailMax + PageScanChunk];
+        int tailLen = 0;
 
+        long offset = 0;
         while (offset < regionLength)
         {
             long toRead = Math.Min(PageScanChunk, regionLength - offset);
@@ -248,52 +267,39 @@ public sealed class CheatMemoryMonitor(IAppLog log) : IRuntimeMonitor
             if (Native.ReadProcessMemory(processHandle, IntPtr.Add(baseAddress, (int)offset), window, (int)toRead, out bytesRead) == false)
                 break; // e.g. process gone
 
-            // --- Scan the new data (indices windowRead - 28 .. windowRead - 1) ---
-            int startCheck = windowRead - 28;
-            if (startCheck < 0) startCheck = 0;
+            // Compose scan = tail + fresh chunk.
+            Array.Copy(tail, 0, scan, 0, tailLen);
+            Array.Copy(window, 0, scan, tailLen, (int)toRead);
 
             for (int p = 0; p < cheatToggles.Count; p++)
             {
                 int plen = patterns[p].Length;
                 if (plen == 0) continue;
 
-                int scanStart = startCheck;
-                int scanEnd = windowRead - plen + 1;
-                if (scanEnd <= scanStart) continue;
+                int scanStart = tailLen - plen + 1;
+                if (scanStart < 0) scanStart = 0;
+                int scanEnd = tailLen + (int)toRead - plen + 1;
 
                 for (int i = scanStart; i < scanEnd; i++)
                 {
                     bool match = true;
                     for (int j = 0; j < plen; j++)
                     {
-                        if (window[i + j] != patterns[p][j]) { match = false; break; }
+                        if (scan[i + j] != patterns[p][j]) { match = false; break; }
                     }
                     if (match)
-                    {
                         sink.Add(cheatToggles[p].Name, cheatPid, (int)toRead);
-                        goto NextRegion; // skip to next memory region
-                    }
                 }
             }
 
-            // Shift: keep last 28 bytes, copy in the new chunk
-            if (windowRead + (int)toRead > PageScanChunk + 28)
-            {
-                int shift = windowRead - 28;
-                Array.Copy(window, shift, window, 0, 28);
-                Array.Copy(window, 0, window, 28, (int)toRead);
-                windowRead = 28 + (int)toRead;
-            }
-            else
-            {
-                Array.Copy(window, 0, window, windowRead, (int)toRead);
-                windowRead += (int)toRead;
-            }
+            // Carry the last min(TailMax, scanned length) bytes forward as the next tail.
+            int carry = Math.Min(TailMax, tailLen + (int)toRead);
+            Array.Copy(scan, tailLen + (int)toRead - carry, tail, 0, carry);
+            tailLen = carry;
 
             offset += toRead;
         }
 
-        NextRegion:
         return true;
     }
 
