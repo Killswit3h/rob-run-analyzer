@@ -31,11 +31,14 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription:
 
 [Files]
 Source: "..\publish\app\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
+Source: "Run-Rob-Run-Analyzer-Auto.cmd"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\Rob Run Analyzer"; Filename: "{app}\RobRunAnalyzer.exe"
+Name: "{group}\Rob Run Analyzer - auto-run"; Filename: "{app}\Run-Rob-Run-Analyzer-Auto.cmd"
 Name: "{group}\Uninstall Rob Run Analyzer"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\Rob Run Analyzer"; Filename: "{app}\RobRunAnalyzer.exe"; Tasks: desktopicon
+Name: "{autodesktop}\Rob Run Analyzer - auto-run"; Filename: "{app}\Run-Rob-Run-Analyzer-Auto.cmd"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\RobRunAnalyzer.exe"; Description: "Start Rob Run Analyzer"; Flags: nowait postinstall skipifsilent

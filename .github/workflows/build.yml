@@ -117,4 +117,4 @@ jobs:
         run: |
           $tag = "v$env:APP_VERSION-build.${{ github.run_number }}"
           Copy-Item tools/bundle/TOOLS-VERSIONS.txt dist/
-          gh release create $tag dist/RobRunAnalyzer-Setup.exe dist/RobRunAnalyzer-Setup.exe.sha256 dist/TOOLS-VERSIONS.txt --title "Rob Run Analyzer $env:APP_VERSION (build ${{ github.run_number }})" --notes "Built and tested by the build pipeline from commit ${{ github.sha }}. Download RobRunAnalyzer-Setup.exe and run it on Windows 11." --target ${{ github.sha }}
+          gh release create $tag dist/RobRunAnalyzer-Setup.exe dist/RobRunAnalyzer-Setup.exe.sha256 dist/TOOLS-VERSIONS.txt --title "Rob Run Analyzer $env:APP_VERSION (build ${{ github.run_number }})" --notes "Built and tested by the build pipeline from commit ${{ github.sha }}. Download RobRunAnalyzer-Setup.exe and run it on Windows 11. For the one-click automated report, use the 'Rob Run Analyzer - auto-run' shortcut (Start menu, or Desktop if you tick the box during install)." --target ${{ github.sha }}
