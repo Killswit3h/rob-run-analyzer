@@ -155,7 +155,10 @@ public sealed class SourceRecoveryService(ManagedDecompiler managed, GhidraRunne
         RecoveryOptions options, string outputRoot, IProgress<ProgressUpdate>? progress, CancellationToken ct)
     {
         string appDirectory = Path.Combine(outputRoot, TextUtil.SafeFileName(candidate.DisplayName) + "-" + candidate.Id[^8..]);
-        var reportsByPath = binaries.ToDictionary(b => b.Path, StringComparer.OrdinalIgnoreCase);
+        // Defensive: duplicate reports for the same path (e.g. from duplicated inventories) keep the first.
+        var reportsByPath = binaries
+            .GroupBy(b => b.Path, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
         var results = new List<BinaryRecovery>();
 
         var sources = inventory.Files.Where(f => SourceExtensions.Contains(f.Extension)).Select(f => f.File.Path).ToList();

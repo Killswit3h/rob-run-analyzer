@@ -365,6 +365,48 @@ public class SourceRecoveryTests
         Assert.Equal(RecoveryClassification.PartialMetadataOrSymbols, recovery.Classification);
         Assert.DoesNotContain(recovery.Binaries, b => b.Status == CollectionStatus.Success);
     }
+
+    [Fact]
+    public async Task Duplicate_candidates_sharing_one_id_are_analysed_once_and_recovery_does_not_throw()
+    {
+        using var h = new Harness();
+        DiscoveryResult discovery = h.Discover();
+        Candidate helper = discovery.Candidates.Single(c => c.Pid == SyntheticScenario.HelperPid);
+        helper.Decision = OwnerDecision.Approved;
+
+        // The same executable under a second PID shares the candidate Id (crashpad children do this).
+        // When both rows were approved the application was inventoried and analysed twice, and
+        // Source recovery threw "An item with the same key has already been added".
+        Candidate twin = helper with { Pid = SyntheticScenario.HelperPid + 1, Process = null };
+        twin.Decision = OwnerDecision.Approved;
+        discovery.Candidates.Add(twin);
+
+        AnalysisResult result = await h.Engine().RunAsync(AnalysisEngine.NewSession(discovery), h.Options, null, null, CancellationToken.None);
+
+        Assert.Single(result.Inventories);
+        Assert.Single(result.Recovery);
+        Assert.Equal(result.Binaries.Count, result.Binaries.Select(b => b.Path).Distinct(StringComparer.OrdinalIgnoreCase).Count());
+    }
+
+    [Fact]
+    public async Task RecoverAsync_tolerates_duplicate_binary_reports_for_the_same_path()
+    {
+        using var h = new Harness();
+        Candidate helper = h.Discover().Candidates.Single(c => c.Pid == SyntheticScenario.HelperPid);
+        ApplicationInventory inv = h.Inventory.Inventory(helper, new InventoryOptions(), null, CancellationToken.None);
+        var pe = new PeAnalyzer();
+        List<BinaryReport> reports = inv.Files
+            .Where(f => f.Category is "EXE" or "DLL" && f.File.Status == CollectionStatus.Success)
+            .Select(f => pe.Analyze(f.File.Path))
+            .ToList();
+        Assert.NotEmpty(reports);
+
+        var tools = new ToolLocator(Path.Combine(h.Temp.Path, "no-tools"));
+        var recovery = new SourceRecoveryService(new ManagedDecompiler(NullLog.Instance), new GhidraRunner(tools, NullLog.Instance), NullLog.Instance);
+        RecoveryResult result = await recovery.RecoverAsync(helper, inv, [.. reports, .. reports], new RecoveryOptions(), h.RecoveryRoot, null, CancellationToken.None);
+
+        Assert.Equal(result.Binaries.Count, result.Binaries.Select(b => b.Path).Distinct(StringComparer.OrdinalIgnoreCase).Count());
+    }
 }
 
 public class IndicatorTests

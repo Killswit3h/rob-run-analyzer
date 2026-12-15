@@ -74,16 +74,18 @@ public sealed class AnalysisEngine(
         SessionId = DateTime.UtcNow.ToString("yyyyMMdd-HHmmss") + "-" + Guid.NewGuid().ToString("N")[..6],
         StartedUtc = DateTime.UtcNow,
         Discovery = discovery,
-        ApprovedCandidateIds = discovery.Candidates.Where(c => c.Decision == OwnerDecision.Approved).Select(c => c.Id).ToList(),
+        ApprovedCandidateIds = discovery.Candidates.Where(c => c.Decision == OwnerDecision.Approved).Select(c => c.Id).Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
     };
 
     public async Task<AnalysisResult> RunAsync(
         AnalysisResult state, AnalysisOptions options,
         IProgress<ProgressUpdate>? progress, IProgress<RuntimeEvent>? live, CancellationToken ct)
     {
-        // Owner approval is enforced here, not only in the interface.
+        // Owner approval is enforced here, not only in the interface. Candidates sharing one Id
+        // (the same executable under several PIDs) are analysed once, not once per process row.
         List<Candidate> approved = state.Discovery.Candidates
             .Where(c => c.Decision == OwnerDecision.Approved && state.ApprovedCandidateIds.Contains(c.Id) && c.Classification != Classification.ConfirmedGame)
+            .DistinctBy(c => c.Id, StringComparer.OrdinalIgnoreCase)
             .ToList();
         if (approved.Count == 0)
             throw new InvalidOperationException("No application has been approved by the owner. Deeper analysis does not run without approval.");

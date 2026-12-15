@@ -51,8 +51,13 @@ public static class AutoRunner
         //    approve every PotentiallyRelated candidate (as clicking Approve does).
         Dictionary<string, OwnerDecision> stored = services.Store.LoadDecisions();
         int approved = 0;
+        var handled = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (Candidate candidate in discovery.Candidates)
         {
+            // The same executable running under several PIDs (e.g. crashpad children) shares one
+            // candidate Id; decide it once so the analysis does not see the same application twice.
+            if (!handled.Add(candidate.Id))
+                continue;
             if (stored.TryGetValue(candidate.Id, out OwnerDecision decision) && decision == OwnerDecision.Rejected)
             {
                 candidate.Decision = OwnerDecision.Rejected;
