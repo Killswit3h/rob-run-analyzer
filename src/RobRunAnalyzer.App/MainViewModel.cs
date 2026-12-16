@@ -112,7 +112,7 @@ public sealed partial class MainViewModel : ObservableObject
     // ---------------- state ----------------
     [ObservableProperty] [NotifyCanExecuteChangedFor(nameof(StartDiscoveryCommand), nameof(StartAnalysisCommand), nameof(ResumeSessionCommand))] private bool _consentGiven;
     [ObservableProperty] private bool _isElevated;
-    [ObservableProperty] [NotifyCanExecuteChangedFor(nameof(StartDiscoveryCommand), nameof(StartAnalysisCommand), nameof(StopAnalysisCommand), nameof(ExportReportCommand), nameof(ExportZipCommand), nameof(ConfirmGameCommand), nameof(ResumeSessionCommand))]
+    [ObservableProperty] [NotifyCanExecuteChangedFor(nameof(StartDiscoveryCommand), nameof(StartAnalysisCommand), nameof(StopAnalysisCommand), nameof(ExportReportCommand), nameof(ExportZipCommand), nameof(ConfirmGameCommand), nameof(ResumeSessionCommand), nameof(AutoRunCommand))]
     private bool _isBusy;
     [ObservableProperty] private bool _isIndeterminate;
     [ObservableProperty] private double _progressValue;
@@ -221,6 +221,36 @@ public sealed partial class MainViewModel : ObservableObject
         catch (System.ComponentModel.Win32Exception)
         {
             Status = "Administrator rights were not granted. The analyzer keeps running without them.";
+        }
+    }
+
+    // ---------------- auto-run ----------------
+    private bool CanAutoRun() => !IsBusy;
+
+    /// <summary>
+    /// The same end-to-end run as the installed .cmd: fires Run-Rob-Run-Analyzer-Auto.cmd
+    /// next to the exe, which self-elevates and shows console progress with a DONE box.
+    /// If the .cmd is missing (a portable copy), restarts the exe elevated with --auto
+    /// instead. The window stays usable while the auto-run works.
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanAutoRun))]
+    private void AutoRun()
+    {
+        string exePath = Environment.ProcessPath ?? "";
+        string? dir = Path.GetDirectoryName(exePath);
+        string cmd = dir is null ? "" : Path.Combine(dir, "Run-Rob-Run-Analyzer-Auto.cmd");
+        try
+        {
+            if (File.Exists(cmd))
+                Process.Start(new ProcessStartInfo(cmd) { UseShellExecute = true, WorkingDirectory = dir });
+            else
+                Process.Start(new ProcessStartInfo(exePath, "--auto --seconds 600") { UseShellExecute = true, Verb = "runas", WorkingDirectory = dir });
+            _services.Store.Record("auto.button", "Owner started an auto-run from the window.");
+            Status = "Auto-run started — watch the console window. The report ZIP lands in Documents\\RobRunAnalyzer\\Reports.";
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            Status = "The auto-run did not start. Use the \"Rob Run Analyzer - auto-run\" Start Menu entry instead.";
         }
     }
 

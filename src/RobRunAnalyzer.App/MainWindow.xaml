@@ -25,6 +25,7 @@
                     <Button Content="Stop Analysis" Style="{StaticResource DangerButton}" Command="{Binding StopAnalysisCommand}" />
                     <Button Content="Export Report" Command="{Binding ExportReportCommand}" />
                     <Button Content="Export Report as ZIP" Command="{Binding ExportZipCommand}" Margin="0" />
+                    <Button Content="AUTO-RUN" Command="{Binding AutoRunCommand}" ToolTip="Same as the auto-run shortcut: elevates, waits for the game and cheat, then analyzes with a console window and a DONE box." Margin="0" />
                 </StackPanel>
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock Text="Rob Run Analyzer" FontSize="18" FontWeight="SemiBold" />

@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using System.Security;
 using System.Security.Cryptography;
 using System.Text;
@@ -194,6 +195,11 @@ public static class ToolRunner
         process.Start();
         process.BeginOutputReadLine();
         process.BeginErrorReadLine();
+        if (OperatingSystem.IsWindows())
+        {
+            IntPtr job = EnsureToolJob();
+            if (job != IntPtr.Zero) AssignProcessToJobObject(job, process.Handle);
+        }
 
         using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         timeoutCts.CancelAfter(timeout);
@@ -210,6 +216,60 @@ public static class ToolRunner
             timedOut = true;
         }
         return new ToolRunResult(timedOut ? -1 : process.ExitCode, stdout.ToString(), stderr.ToString(), timedOut, sw.Elapsed);
+    }
+
+    /// <summary>
+    /// One job object for the analyzer's whole lifetime, flagged KILL_ON_JOB_CLOSE. Every tool
+    /// process (and its children — Ghidra's cmd -> java tree inherits the job) dies with the
+    /// analyzer even when the analyzer is force-killed, so a leftover elevated java.exe can't
+    /// hold tools\ghidra\...\Public_Release.jar open and block a reinstall with error 32.
+    /// The handle is never closed by design; the OS closes it when the analyzer exits.
+    /// </summary>
+    private static IntPtr _toolJob;
+    private static readonly object JobGate = new();
+
+    private static IntPtr EnsureToolJob()
+    {
+        lock (JobGate)
+        {
+            if (_toolJob != IntPtr.Zero) return _toolJob;
+            IntPtr job = CreateJobObject(IntPtr.Zero, null);
+            if (job == IntPtr.Zero) return IntPtr.Zero;
+            var limits = new JobObjectBasicLimitInformation { LimitFlags = 0x2000 /* JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE */ };
+            int len = Marshal.SizeOf<JobObjectBasicLimitInformation>();
+            IntPtr buf = Marshal.AllocHGlobal(len);
+            try
+            {
+                Marshal.StructureToPtr(limits, buf, false);
+                SetInformationJobObject(job, 0 /* JobObjectBasicLimitInformation */, buf, (uint)len);
+            }
+            finally { Marshal.FreeHGlobal(buf); }
+            _toolJob = job;
+            return _toolJob;
+        }
+    }
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern IntPtr CreateJobObject(IntPtr jobAttributes, string? name);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool SetInformationJobObject(IntPtr job, int infoClass, IntPtr info, uint length);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool AssignProcessToJobObject(IntPtr job, IntPtr process);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct JobObjectBasicLimitInformation
+    {
+        public long PerProcessUserTimeLimit;
+        public long PerJobUserTimeLimit;
+        public uint LimitFlags;
+        public UIntPtr MinimumWorkingSetSize;
+        public UIntPtr MaximumWorkingSetSize;
+        public uint ActiveProcessLimit;
+        public UIntPtr Affinity;
+        public uint PriorityClass;
+        public uint SchedulingClass;
     }
 }
 
