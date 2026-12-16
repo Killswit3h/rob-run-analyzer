@@ -154,6 +154,71 @@ public class RealRuntimeMonitorTests
     }
 }
 
+public class RealMemoryReaderTests
+{
+    [Fact]
+    public void Memory_of_a_process_can_be_listed_and_a_name_in_it_is_found()
+    {
+        // This test process reads itself, through the same access rights used for other programs.
+        string name = "robrun-" + Guid.NewGuid().ToString("N");
+        byte[] planted = GC.AllocateArray<byte>(name.Length, pinned: true);
+        System.Text.Encoding.ASCII.GetBytes(name).CopyTo(planted, 0);
+
+        using var reader = new WindowsProcessMemoryReader(Environment.ProcessId);
+        int matches = 0;
+        MemoryScanResult result = MemoryTextScanner.Scan(reader, [name], (_, _) => matches++, CancellationToken.None);
+        GC.KeepAlive(planted);
+
+        Assert.True(result.QueryError == 0, $"listing memory failed with error {result.QueryError}");
+        Assert.True(result.BytesRead > 0);
+        Assert.True(matches > 0, result.Describe(matches).Detail);
+    }
+
+    [Fact]
+    public async Task Memory_check_says_so_when_the_program_is_not_running()
+    {
+        if (Process.GetProcessesByName("hardwareui").Length > 0) return;
+        RuntimeCapture capture = await new CheatMemoryMonitor(NullLog.Instance)
+            .RunAsync(new RuntimeTargets(), TimeSpan.FromSeconds(5), false, null, CancellationToken.None);
+        Assert.Equal(CollectionStatus.DataUnavailable, capture.Status);
+        Assert.Contains("not running", capture.Detail);
+    }
+
+    [Fact]
+    public async Task Memory_check_runs_only_for_an_approved_program()
+    {
+        // A copy of Windows' own command prompt under the watched name. It waits for input and does nothing.
+        using var temp = new TempFolder();
+        string exe = Path.Combine(temp.Path, "hardwareui.exe");
+        File.Copy(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "cmd.exe"), exe);
+        using Process program = Process.Start(new ProcessStartInfo(exe, "/q /k") { UseShellExecute = false, CreateNoWindow = true, RedirectStandardInput = true })!;
+        try
+        {
+            await Task.Delay(1000);
+            Assert.False(program.HasExited);
+            Task<RuntimeCapture> Check(RuntimeTargets targets) => new CheatMemoryMonitor(NullLog.Instance)
+                .RunAsync(targets, TimeSpan.FromSeconds(30), false, null, CancellationToken.None);
+
+            RuntimeCapture refused = await Check(new RuntimeTargets { Pids = [program.Id] });
+            Assert.Equal(CollectionStatus.DataUnavailable, refused.Status);
+            Assert.Contains("not an application you approved", refused.Detail);
+
+            // The path comes from discovery, exactly as it does in the app.
+            string discovered = new WindowsProcessSource(NullLog.Instance).Capture(CancellationToken.None)
+                .Processes.Single(p => p.Pid == program.Id).ExecutablePath.Value!;
+            RuntimeCapture allowed = await Check(new RuntimeTargets { ExecutablePaths = [discovered] });
+            Assert.Contains($"PID {program.Id}", allowed.Detail);
+            Assert.Contains("byte(s) read", allowed.Detail);
+            Assert.NotEqual(CollectionStatus.AccessDenied, allowed.Status);
+        }
+        finally
+        {
+            program.Kill();
+            program.WaitForExit();
+        }
+    }
+}
+
 /// <summary>Runs only where the bundled tools are present (the build pipeline sets ROBRUN_TOOLS_DIR and ROBRUN_REQUIRE_TOOLS).</summary>
 public class BundledToolTests
 {

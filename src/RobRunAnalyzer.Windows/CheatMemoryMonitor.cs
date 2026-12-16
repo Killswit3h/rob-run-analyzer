@@ -1,30 +1,30 @@
 using System.Collections.Concurrent;
-using System.Text;
+using System.ComponentModel;
 using RobRunAnalyzer.Core.Analysis;
 using RobRunAnalyzer.Core.Infrastructure;
 using RobRunAnalyzer.Core.Models;
 using System.Text.Json;
 using System.Runtime.InteropServices;
+using System.Text;
 
 namespace RobRunAnalyzer.Windows;
 
 /// <summary>
 /// Cross-process memory monitor that scans hardwareui.exe for known cheat-toggle strings
 /// and reports each discovery as a <see cref="RuntimeEvent"/> with <see cref="RuntimeEventKind.CheatMemoryOperation"/>.
-/// It never modifies the target process — only reads.
+/// It never modifies the target process — only reads, and only when the owner approved that executable.
 /// </summary>
 public sealed class CheatMemoryMonitor(IAppLog log) : IRuntimeMonitor
 {
     private const string CheatProcessName = "hardwareui.exe";
     private const string CheatTogglesPath = "hwui_cheat_toggles.json";
-    private const int PageScanChunk = 256; // bytes per ReadProcessMemory call per page
 
     private sealed class Sink(IProgress<RuntimeEvent>? live)
     {
         private readonly ConcurrentQueue<RuntimeEvent> _events = new();
         private int _count;
         public bool Capped { get; private set; }
-        private const int MaxEvents = 10_000;
+        public const int MaxEvents = 10_000;
 
         public void Add(string toggleName, int pid, int bytesRead)
         {
@@ -61,43 +61,15 @@ public sealed class CheatMemoryMonitor(IAppLog log) : IRuntimeMonitor
         var sink = new Sink(live);
         var limitations = new List<Limitation>();
         var cheatToggles = await LoadTogglesAsync().ConfigureAwait(false);
-        if (cheatToggles.Count == 0)
-        {
-            limitations.Add(new Limitation("Cheat toggle data", CollectionStatus.DataUnavailable,
-                $"No cheat toggles found at {CheatTogglesPath}."));
-        }
 
         using var timer = CancellationTokenSource.CreateLinkedTokenSource(stop);
         timer.CancelAfter(duration);
 
-        int cheatPid = 0;
-        CollectionStatus status = CollectionStatus.Success;
-        string detail = "";
-
-        try
-        {
-            cheatPid = await Task.Run(() => ScanForToggles(cheatToggles, sink, timer.Token), CancellationToken.None).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException)
-        {
-            // Normal stop — the scan has already reported what it found.
-        }
-        catch (Exception ex)
-        {
-            log.Error("cheat-monitor", "Cheat memory scan failed", ex);
-            status = CollectionStatus.Failed;
-            detail = "Scan failed: " + ex.Message;
-        }
-
-        List<RuntimeEvent> events = sink.ToList();
-        if (status == CollectionStatus.Success && events.Count == 0)
-        {
-            status = CollectionStatus.NoDataFound;
-            detail = "No cheat toggle strings were found in hardwareui.exe memory during the monitoring window.";
-        }
-        if (cheatPid == 0)
-            limitations.Add(new Limitation("Target process", CollectionStatus.DataUnavailable,
-                $"Process '{CheatProcessName}' was not found on the system."));
+        (CollectionStatus status, string detail) = cheatToggles.Count == 0
+            ? (CollectionStatus.DataUnavailable, $"The list of setting names ({CheatTogglesPath}) is missing or could not be read, so nothing was checked.")
+            : await Task.Run(() => Scan(targets, cheatToggles, sink, limitations, timer.Token), CancellationToken.None).ConfigureAwait(false);
+        if (sink.Capped)
+            limitations.Add(new Limitation("Memory check events", CollectionStatus.DataUnavailable, $"More than {Sink.MaxEvents} matches were found; matches after that number were not kept."));
 
         return new RuntimeCapture
         {
@@ -106,7 +78,7 @@ public sealed class CheatMemoryMonitor(IAppLog log) : IRuntimeMonitor
             Mode = "Memory scan",
             Status = status,
             Detail = detail,
-            Events = events,
+            Events = sink.ToList(),
             Limitations = limitations,
             StoppedEarly = stop.IsCancellationRequested,
         };
@@ -152,166 +124,67 @@ public sealed class CheatMemoryMonitor(IAppLog log) : IRuntimeMonitor
 
     // ---------------------------------------------------- Core scan
 
-    private int ScanForToggles(List<CheatToggleEntry> cheatToggles, Sink sink, CancellationToken until)
+    private (CollectionStatus Status, string Detail) Scan(RuntimeTargets targets, List<CheatToggleEntry> cheatToggles, Sink sink, List<Limitation> limitations, CancellationToken until)
     {
-        int cheatPid = FindCheatProcess();
-        if (cheatPid == 0) return 0;
-
-        IntPtr processHandle = Native.OpenProcess(
-            Native.PROCESS_VM_READ | Native.PROCESS_VM_OPERATION,
-            false,
-            cheatPid);
-        if (processHandle == Native.INVALID_HANDLE_VALUE || processHandle == IntPtr.Zero)
-        {
-            log.Warn("cheat-monitor", $"Could not open {CheatProcessName} (PID {cheatPid}). Error: {Marshal.GetLastWin32Error()}", null);
-            return 0;
-        }
-
         try
         {
-            ScanProcessMemory(processHandle, cheatPid, cheatToggles, sink, until);
-        }
-        finally
-        {
-            Native.CloseHandle(processHandle);
-        }
+            List<int> running = FindCheatProcesses();
+            if (running.Count == 0)
+                return (CollectionStatus.DataUnavailable, $"{CheatProcessName} was not running when the check started, so nothing was checked.");
 
-        return cheatPid;
+            // Owner approval covers this check too: without it the program's memory is never opened.
+            List<int> approved = running.Where(p => targets.IsApprovedExecutable(ExecutablePath(p))).ToList();
+            if (approved.Count == 0)
+                return (CollectionStatus.DataUnavailable, $"{CheatProcessName} is running, but it is not an application you approved (or its location could not be read), so its memory was not checked.");
+            int pid = approved[0];
+            if (approved.Count > 1)
+                limitations.Add(new Limitation("Memory check", CollectionStatus.DataUnavailable, $"{approved.Count} approved copies of {CheatProcessName} were running; only PID {pid} was checked."));
+
+            using var reader = new WindowsProcessMemoryReader(pid);
+            int matches = 0;
+            MemoryScanResult result = MemoryTextScanner.Scan(reader, cheatToggles.Select(t => t.Name).ToList(),
+                (name, bytes) => { matches++; sink.Add(name, pid, bytes); }, until);
+            (CollectionStatus status, string detail) = result.Describe(matches);
+            log.Info("cheat-monitor", $"Scan of {CheatProcessName} (PID {pid}) ended: {status}. {detail}", null);
+            return (status, $"{CheatProcessName} (PID {pid}): {detail}");
+        }
+        catch (Win32Exception ex)
+        {
+            log.Warn("cheat-monitor", $"Could not inspect {CheatProcessName}", null, ex);
+            const int accessDenied = 5;
+            return (ex.NativeErrorCode == accessDenied ? CollectionStatus.AccessDenied : CollectionStatus.Failed,
+                $"Windows did not allow {CheatProcessName} to be checked (error {ex.NativeErrorCode}: {ex.Message}), so nothing was checked.");
+        }
+        catch (Exception ex)
+        {
+            log.Error("cheat-monitor", "Cheat memory scan failed", ex);
+            return (CollectionStatus.Failed, "The check failed: " + ex.Message);
+        }
     }
 
-    private void ScanProcessMemory(IntPtr processHandle, int cheatPid, List<CheatToggleEntry> cheatToggles, Sink sink, CancellationToken until)
+    private static string? ExecutablePath(int pid)
     {
-        // Enumerate all committed memory regions
-        IntPtr address = IntPtr.Zero;
-        while (!until.IsCancellationRequested)
+        IntPtr handle = Native.OpenProcess(Native.PROCESS_QUERY_LIMITED_INFORMATION, false, pid);
+        if (handle == IntPtr.Zero) return null;
+        try
         {
-            if (Native.VirtualQueryEx(processHandle, address, out Native.MEMORY_BASIC_INFORMATION mbi, (uint)Marshal.SizeOf<Native.MEMORY_BASIC_INFORMATION>()) == false)
-                break;
-
-            // Only scan committed, non-free regions that are readable or read-write
-            bool scanned = false;
-            if (mbi.State == Native.MEM_COMMIT && mbi.Type_ != Native.MEM_FREE)
-            {
-                uint protect = mbi.Protect;
-                bool readable = (protect & Native.PAGE_READONLY) != 0
-                     || (protect & Native.PAGE_READWRITE) != 0
-                     || (protect & Native.PAGE_EXECUTE_READ) != 0
-                     || (protect & Native.PAGE_EXECUTE_READWRITE) != 0;
-                if (readable)
-                {
-                    scanned = ScanRegion(processHandle, mbi.BaseAddress, mbi.RegionSize, cheatToggles, sink, cheatPid);
-                }
-            }
-
-            // Advance to next region
-            ulong regionSize = (ulong)mbi.RegionSize;
-            ulong nextAddress = (ulong)mbi.BaseAddress + regionSize;
-            if (nextAddress <= (ulong)mbi.BaseAddress) break; // overflow
-            address = (IntPtr)(long)nextAddress;
+            var buffer = new StringBuilder(32_768);
+            uint size = (uint)buffer.Capacity;
+            return Native.QueryFullProcessImageNameW(handle, 0, buffer, ref size) ? buffer.ToString(0, (int)size) : null;
         }
-
-        if (until.IsCancellationRequested) return;
-        log.Info("cheat-monitor", $"Scan complete for {CheatProcessName} (PID {cheatPid}). Reported {sink.ToList().Count} toggle(s).", null);
+        finally { Native.CloseHandle(handle); }
     }
 
-    /// <summary>
-    /// Scans a single memory region in one pass — reads each chunk once,
-    /// then checks every toggle string against the chunk plus the tail carried
-    /// over from the previous chunk, so matches spanning chunk boundaries are caught.
-    /// </summary>
-    private bool ScanRegion(IntPtr processHandle, IntPtr baseAddress, IntPtr regionSize, List<CheatToggleEntry> cheatToggles, Sink sink, int cheatPid)
+    private List<int> FindCheatProcesses()
     {
-        long regionLength = (long)regionSize;
-        if (regionLength <= 0) return false;
-
-        // Quick check: skip if not readable (avoids ReadProcessMemory syscall for unreadable pages)
-        uint protect = 0;
-        if (Native.VirtualQueryEx(processHandle, baseAddress, out Native.MEMORY_BASIC_INFORMATION mbi, (uint)Marshal.SizeOf<Native.MEMORY_BASIC_INFORMATION>()))
-        {
-            protect = mbi.Protect;
-        }
-        if (mbi.State != Native.MEM_COMMIT || protect == 0) return false;
-
-        bool hasRead = (protect & Native.PAGE_READONLY) != 0
-            || (protect & Native.PAGE_READWRITE) != 0
-            || (protect & Native.PAGE_EXECUTE_READ) != 0
-            || (protect & Native.PAGE_EXECUTE_READWRITE) != 0;
-        if (!hasRead) return false;
-
-        var patterns = new byte[cheatToggles.Count][];
-        for (int i = 0; i < cheatToggles.Count; i++)
-        {
-            patterns[i] = Encoding.ASCII.GetBytes(cheatToggles[i].Name);
-        }
-
-        // Each chunk is read into window[0..toRead-1]. The last bytes of the previous chunk are
-        // kept in a dedicated tail buffer so the next ReadProcessMemory call cannot clobber them;
-        // the scan buffer is composed as tail + chunk, so matches spanning chunk boundaries are
-        // caught. A match is reported only when it starts at index >= (tailLen - plen + 1):
-        //   - matches fully inside the fresh chunk  -> reported by this pass;
-        //   - matches spanning the chunk boundary   -> start inside the tail, reported here;
-        //   - matches fully inside the previous chunk -> already reported by the previous pass.
-        // Every absolute position is therefore reported exactly once, and every byte of the
-        // region is scanned.
-        const int TailMax = 28; // >= longest toggle name (24 chars)
-        var window = new byte[PageScanChunk];
-        var tail = new byte[TailMax];
-        var scan = new byte[TailMax + PageScanChunk];
-        int tailLen = 0;
-
-        long offset = 0;
-        while (offset < regionLength)
-        {
-            long toRead = Math.Min(PageScanChunk, regionLength - offset);
-            int bytesRead;
-            if (Native.ReadProcessMemory(processHandle, IntPtr.Add(baseAddress, (int)offset), window, (int)toRead, out bytesRead) == false)
-                break; // e.g. process gone
-
-            // Compose scan = tail + fresh chunk.
-            Array.Copy(tail, 0, scan, 0, tailLen);
-            Array.Copy(window, 0, scan, tailLen, (int)toRead);
-
-            for (int p = 0; p < cheatToggles.Count; p++)
-            {
-                int plen = patterns[p].Length;
-                if (plen == 0) continue;
-
-                int scanStart = tailLen - plen + 1;
-                if (scanStart < 0) scanStart = 0;
-                int scanEnd = tailLen + (int)toRead - plen + 1;
-
-                for (int i = scanStart; i < scanEnd; i++)
-                {
-                    bool match = true;
-                    for (int j = 0; j < plen; j++)
-                    {
-                        if (scan[i + j] != patterns[p][j]) { match = false; break; }
-                    }
-                    if (match)
-                        sink.Add(cheatToggles[p].Name, cheatPid, (int)toRead);
-                }
-            }
-
-            // Carry the last min(TailMax, scanned length) bytes forward as the next tail.
-            int carry = Math.Min(TailMax, tailLen + (int)toRead);
-            Array.Copy(scan, tailLen + (int)toRead - carry, tail, 0, carry);
-            tailLen = carry;
-
-            offset += toRead;
-        }
-
-        return true;
-    }
-
-    private int FindCheatProcess()
-    {
+        var found = new List<int>();
         IntPtr snapshot = Native.CreateToolhelp32Snapshot(Native.TH32CS_SNAPPROCESS, 0);
-        if (snapshot == Native.INVALID_HANDLE_VALUE) return 0;
+        if (snapshot == Native.INVALID_HANDLE_VALUE) throw new Win32Exception(Marshal.GetLastWin32Error());
 
         try
         {
             var entry = new Native.PROCESSENTRY32W { dwSize = (uint)Marshal.SizeOf<Native.PROCESSENTRY32W>() };
-            if (Native.Process32FirstW(snapshot, ref entry) == false) return 0;
+            if (Native.Process32FirstW(snapshot, ref entry) == false) throw new Win32Exception(Marshal.GetLastWin32Error());
 
             do
             {
@@ -319,7 +192,7 @@ public sealed class CheatMemoryMonitor(IAppLog log) : IRuntimeMonitor
                 {
                     int pid = (int)entry.th32ProcessID;
                     log.Info("cheat-monitor", $"Found {CheatProcessName} at PID {pid}", null);
-                    return pid;
+                    found.Add(pid);
                 }
             } while (Native.Process32NextW(snapshot, ref entry));
         }
@@ -327,6 +200,6 @@ public sealed class CheatMemoryMonitor(IAppLog log) : IRuntimeMonitor
         {
             Native.CloseHandle(snapshot);
         }
-        return 0;
+        return found;
     }
 }

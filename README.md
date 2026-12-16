@@ -27,14 +27,21 @@ It is a read-only diagnostic and analysis tool for the owner of the computer.
    - source recovery, honestly classified from 1 (original source files present) to
      5 (insufficient information). .NET code is reconstructed with the ILSpy engine, native code
      gets Ghidra pseudocode. All of it is labelled as reconstructed output, not original source;
+   - a read-only memory check of one program, `hardwareui.exe`, if it is running and you approved it: it looks for the
+     setting names listed in `hwui_cheat_toggles.json` and reports each one it finds. A match shows
+     only that the text is in that program's memory, not that a feature was switched on or used.
+     If the program is not running or not approved, or its memory cannot be fully read, the report says so instead
+     of "nothing found";
    - read-only run-time diagnostics for a set time: process starts and exits, module loads,
-     file and registry changes, network connection metadata and DNS names.
+     file and registry changes, network connection metadata and DNS names. This runs at
+     the same time as the memory check.
 6. **Report** – a folder `Documents\RobRunAnalyzer\Reports\YYYY-MM-DD_HH-MM-SS\` with
    `summary.html`, JSON and CSV data files, and optionally a ZIP of the folder.
 
 ## What it never does
 
-It does not inject code, read or change game memory, dump protected processes, install drivers,
+It does not inject code, read or change game memory, change any program's memory, dump protected
+processes, install drivers,
 bypass anti-cheat, DRM or software protection, unpack protected programs, capture passwords or
 tokens, read the contents of network traffic, run the programs it discovers, or search unrelated
 personal folders. It makes no network connections; everything stays on the computer.

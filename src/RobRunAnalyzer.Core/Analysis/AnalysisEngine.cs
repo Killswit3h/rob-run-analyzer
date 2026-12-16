@@ -14,12 +14,17 @@ public sealed record RuntimeTargets
     public Dictionary<int, string> ProcessNames { get; init; } = [];
     /// <summary>Installation and configuration folders of approved applications.</summary>
     public List<string> Directories { get; init; } = [];
+    /// <summary>Executables of the applications the owner approved. The game is never in this list.</summary>
     public List<string> ExecutablePaths { get; init; } = [];
     /// <summary>Product and company names, used to find the application's own registry keys.</summary>
     public List<string> RegistryNames { get; init; } = [];
+
+    /// <summary>True only for an executable the owner approved. The full path must match; the same file name elsewhere is not enough.</summary>
+    public bool IsApprovedExecutable(string? path) =>
+        !string.IsNullOrWhiteSpace(path) && ExecutablePaths.Any(p => string.Equals(TextUtil.Canonical(p), TextUtil.Canonical(path), StringComparison.OrdinalIgnoreCase));
 }
 
-/// <summary>Read-only run-time observation. Implementations never inject code or read another process's memory.</summary>
+/// <summary>Read-only run-time observation. Implementations never inject code or change another process's memory.</summary>
 public interface IRuntimeMonitor
 {
     /// <summary>Observes until the duration passes or <paramref name="stop"/> is signalled, then returns what was collected.</summary>

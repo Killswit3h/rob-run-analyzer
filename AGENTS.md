@@ -19,7 +19,7 @@ dotnet build RobRunAnalyzer.slnx -c Release
 dotnet test tests/RobRunAnalyzer.Core.Tests -c Release
 ```
 
-Baseline 12/16/26: build has 0 warnings and 0 errors, Core tests 85 of 85 pass. Run both after every change and show
+Baseline 12/16/26: build has 0 warnings and 0 errors, Core tests 110 of 110 pass. Run both after every change and show
 the result. The app, the Windows tests and the installer only run on Windows: say "not tested on Windows" instead of
 claiming they work.
 
